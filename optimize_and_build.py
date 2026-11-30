@@ -422,6 +422,8 @@ def main():
     upgrade_es_articles()
     compile_static_css()
     build_pure_sitemap()
+    from inject_analytics import main as inject_analytics
+    inject_analytics()
 
 
 if __name__ == "__main__":

@@ -1,6 +1,22 @@
 <!DOCTYPE html>
 <html lang="es" class="scroll-smooth">
 <head>
+  <!-- GA4 padelgree:start -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-GSVLZCNDME"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-GSVLZCNDME');
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a) return;
+      var h = a.getAttribute('href') || '';
+      var m = /wa\.me|whatsapp/i.test(h) ? 'whatsapp' : /^mailto:/i.test(h) ? 'email' : /^tel:/i.test(h) ? 'phone' : '';
+      if (m) gtag('event', 'generate_lead', { method: m, page_path: location.pathname });
+    });
+  </script>
+  <!-- GA4 padelgree:end -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Traspaso de Club de Pádel: Guía Legal y Precio | Padelgree</title>
