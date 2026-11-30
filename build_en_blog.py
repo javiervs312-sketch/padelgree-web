@@ -241,7 +241,7 @@ def main():
     # 2. Build EN Blog Hub (/en/blog/index.html)
     hub_head = build_head(
         lang="en",
-        title="Padel M&A, Valuation & Real Estate Research Blog | Padelgree",
+        title="Padel M&A and Real Estate Blog | Padelgree",
         description="Institutional guides on padel club EBITDA valuation multiples, confidential off-market sales, indoor warehouse ceiling specs, unit economics, and buy-side due diligence.",
         canonical="https://padelgree.com/en/blog/",
         hreflang_es="https://padelgree.com/blog/",

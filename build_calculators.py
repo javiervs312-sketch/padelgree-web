@@ -22,9 +22,9 @@ def build_valuation_calc(lang: str):
     en_u = f"https://padelgree.com/en/padel-club-valuation-calculator/"
 
     title = (
-        "Free Padel Club Valuation Calculator (EBITDA Multiple & Asset Floor) | Padelgree"
+        "Padel Club Valuation Calculator (Free) | Padelgree"
         if is_en
-        else "Calculadora Gratis: ¿Cuánto Vale tu Club de Pádel? (Múltiplo EBITDA) | Padelgree"
+        else "¿Cuánto Vale tu Club de Pádel? Calculadora Gratis | Padelgree"
     )
     desc = (
         "Calculate the market valuation of any padel club in seconds using normalized EBITDA multiples (3.0x–5.8x), remaining warehouse lease tenure, court count, and asset replacement floor."
@@ -282,9 +282,9 @@ def build_warehouse_calc(lang: str):
     en_u = "https://padelgree.com/en/padel-warehouse-court-calculator/"
 
     title = (
-        "Padel Warehouse Court Fit-Out & Rent Calculator | Padelgree"
+        "Padel Warehouse Court & Rent Calculator | Padelgree"
         if is_en
-        else "Calculadora de Pistas de Pádel por m² de Nave Industrial | Padelgree"
+        else "Calculadora de Pistas de Pádel por m² de Nave | Padelgree"
     )
     desc = (
         "Check how many indoor padel courts fit inside your warehouse, verify ceiling height compliance (8.5m–11m), and estimate feasible institutional lease income."

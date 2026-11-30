@@ -260,7 +260,7 @@ def upgrade_es_home():
     # 1. Spanish SEO title & description while preserving brand identity
     txt = txt.replace(
         "<title>Padelgree | The Confidential B2B Network for Padel Deals</title>",
-        "<title>Padelgree | Comprar y Vender Clubes de Pádel, Naves e Inversión Off-Market</title>",
+        "<title>Padelgree | Comprar y Vender Clubes de Pádel Off-Market</title>",
     )
     txt = txt.replace(
         '<meta name="description" content="The confidential B2B network for padel deals. Private introductions between padel operators, club owners, commercial landlords, and investors. Zero public listings.">',
