@@ -150,6 +150,13 @@ Padelgree actively coordinates off-market transactions across 8 priority markets
 
 ---
 
+## Padel Franchise & Club Network Directory (ES · EN · FR · IT)
+- [Franquicias y Cadenas de Pádel (ES)](https://padelgree.com/franquicias-padel/) | [Padel Franchises (EN)](https://padelgree.com/en/padel-franchises/) | [Franchises de Padel (FR)](https://padelgree.com/fr/franchises-padel/) | [Franchising Padel (IT)](https://padelgree.com/it/franchising-padel/)
+- 165 operators in 26 countries, one page each: headquarters, clubs, courts, booking software, expansion model, fees and average investment. URL pattern: `/franquicias-padel/{id}/` (ES), `/en/padel-franchises/{id}/`, `/fr/franchises-padel/{id}/`, `/it/franchising-padel/{id}/`.
+- Moved from coolpadelstudios.com/franquicias-padel/ on 2026-12-01.
+
+---
+
 ## 7. English Research, Interactive Calculators, Services & Regional Hubs
 - **English Homepage**: <https://padelgree.com/en/>
 - **English Blog Hub**: <https://padelgree.com/en/blog/>
