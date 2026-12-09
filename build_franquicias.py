@@ -268,15 +268,15 @@ SERVICES = {
            ("/en/padel-warehouses/", "Padel warehouses"), ("/en/invest-in-padel/", "Invest in padel"),
            ("/en/padel-club-valuation-calculator/", "Valuation calculator")],
 }
-SERVICES["fr"] = [("/en/sell-padel-club/", "Vendre un club"), ("/en/buy-padel-club/", "Acheter un club"),
-                  ("/en/padel-warehouses/", "Bâtiments pour padel"), ("/en/invest-in-padel/", "Investir dans le padel"),
-                  ("/en/padel-club-valuation-calculator/", "Calculateur de valorisation")]
-SERVICES["it"] = [("/en/sell-padel-club/", "Vendere un club"), ("/en/buy-padel-club/", "Comprare un club"),
-                  ("/en/padel-warehouses/", "Capannoni per padel"), ("/en/invest-in-padel/", "Investire nel padel"),
-                  ("/en/padel-club-valuation-calculator/", "Calcolatore di valutazione")]
+SERVICES["fr"] = [("/fr/vendre-club-padel/", "Vendre un club"), ("/fr/acheter-club-padel/", "Acheter un club"),
+                  ("/fr/entrepots-padel/", "Bâtiments pour padel"), ("/fr/investir-dans-le-padel/", "Investir dans le padel"),
+                  ("/fr/calculateur-valorisation-club-padel/", "Calculateur de valorisation")]
+SERVICES["it"] = [("/it/vendere-club-padel/", "Vendere un club"), ("/it/comprare-club-padel/", "Comprare un club"),
+                  ("/it/capannoni-padel/", "Capannoni per padel"), ("/it/investire-nel-padel/", "Investire nel padel"),
+                  ("/it/calcolatore-valutazione-club-padel/", "Calcolatore di valutazione")]
 
-HOME = {"es": "/", "en": "/en/", "fr": "/en/", "it": "/en/"}
-BLOG = {"es": "/blog/", "en": "/en/blog/", "fr": "/en/blog/", "it": "/en/blog/"}
+HOME = {"es": "/", "en": "/en/", "fr": "/fr/", "it": "/it/"}
+BLOG = {"es": "/blog/", "en": "/en/blog/", "fr": "/fr/blog/", "it": "/it/blog/"}
 LANG_LABEL = {"es": "ES", "en": "EN", "fr": "FR", "it": "IT"}
 
 

@@ -14,20 +14,26 @@ def build_head(
     og_type: str = "website",
     hreflang_es: str | None = None,
     hreflang_en: str | None = None,
+    hreflang_fr: str | None = None,
+    hreflang_it: str | None = None,
     schema_graph: list[dict] | None = None,
 ) -> str:
     og_img = (
-        "https://padelgree.com/assets/og/padelgree-en.png"
-        if lang == "en"
-        else "https://padelgree.com/assets/og/padelgree-es.png"
+        "https://padelgree.com/assets/og/padelgree-es.png"
+        if lang == "es"
+        else "https://padelgree.com/assets/og/padelgree-en.png"
     )
-    og_locale = "en_US" if lang == "en" else "es_ES"
+    og_locale = {"es": "es_ES", "en": "en_US", "fr": "fr_FR", "it": "it_IT"}.get(lang, "en_US")
 
     hreflang_tags = []
     if hreflang_es:
         hreflang_tags.append(f'  <link rel="alternate" hreflang="es" href="{hreflang_es}">')
     if hreflang_en:
         hreflang_tags.append(f'  <link rel="alternate" hreflang="en" href="{hreflang_en}">')
+    if hreflang_fr:
+        hreflang_tags.append(f'  <link rel="alternate" hreflang="fr" href="{hreflang_fr}">')
+    if hreflang_it:
+        hreflang_tags.append(f'  <link rel="alternate" hreflang="it" href="{hreflang_it}">')
     xdef = hreflang_es or hreflang_en or canonical
     hreflang_tags.append(f'  <link rel="alternate" hreflang="x-default" href="{xdef}">')
     hreflang_block = "\n".join(hreflang_tags)
@@ -93,6 +99,22 @@ def build_header(lang: str, alt_url: str | None = None) -> str:
         switch_href = alt_url or "/"
         switch_label = "ES"
         cta_label = "Contact"
+    elif lang == "fr":
+        home = "/fr/"
+        blog_href = "/fr/blog/"
+        val_href = "/fr/calculateur-valorisation-club-padel/"
+        val_label = "Valorisation"
+        switch_href = alt_url or "/en/"
+        switch_label = "EN"
+        cta_label = "Contacter"
+    elif lang == "it":
+        home = "/it/"
+        blog_href = "/it/blog/"
+        val_href = "/it/calcolatore-valutazione-club-padel/"
+        val_label = "Valutazione"
+        switch_href = alt_url or "/en/"
+        switch_label = "EN"
+        cta_label = "Contattare"
     else:
         home = "/"
         blog_href = "/blog/"
@@ -127,8 +149,37 @@ def build_footer(lang: str) -> str:
             '<a href="/en/buy-padel-club/" class="hover:text-slate-950 transition">Buy Club</a><span>·</span>'
             '<a href="/en/padel-warehouses/" class="hover:text-slate-950 transition">Warehouses</a><span>·</span>'
             '<a href="/en/padel-club-valuation-calculator/" class="hover:text-slate-950 transition font-bold text-slate-800">Valuation Tool</a><span>·</span>'
+            '<a href="/en/padel-franchises/" class="hover:text-slate-950 transition">Franchises</a><span>·</span>'
             '<a href="/en/blog/" class="hover:text-slate-950 transition">Blog</a><span>·</span>'
-            '<a href="/" class="hover:text-slate-950 transition">Español</a>'
+            '<a href="/" class="hover:text-slate-950 transition">ES</a><span>·</span>'
+            '<a href="/fr/" class="hover:text-slate-950 transition">FR</a><span>·</span>'
+            '<a href="/it/" class="hover:text-slate-950 transition">IT</a>'
+        )
+    elif lang == "fr":
+        links = (
+            '<a href="/fr/" class="hover:text-slate-950 transition">Accueil</a><span>·</span>'
+            '<a href="/fr/vendre-club-padel/" class="hover:text-slate-950 transition">Vendre Club</a><span>·</span>'
+            '<a href="/fr/acheter-club-padel/" class="hover:text-slate-950 transition">Acheter Club</a><span>·</span>'
+            '<a href="/fr/entrepots-padel/" class="hover:text-slate-950 transition">Bâtiments</a><span>·</span>'
+            '<a href="/fr/calculateur-valorisation-club-padel/" class="hover:text-slate-950 transition font-bold text-slate-800">Calculateur</a><span>·</span>'
+            '<a href="/fr/franchises-padel/" class="hover:text-slate-950 transition">Franchises</a><span>·</span>'
+            '<a href="/fr/blog/" class="hover:text-slate-950 transition">Blog</a><span>·</span>'
+            '<a href="/" class="hover:text-slate-950 transition">ES</a><span>·</span>'
+            '<a href="/en/" class="hover:text-slate-950 transition">EN</a><span>·</span>'
+            '<a href="/it/" class="hover:text-slate-950 transition">IT</a>'
+        )
+    elif lang == "it":
+        links = (
+            '<a href="/it/" class="hover:text-slate-950 transition">Home</a><span>·</span>'
+            '<a href="/it/vendere-club-padel/" class="hover:text-slate-950 transition">Vendere Club</a><span>·</span>'
+            '<a href="/it/comprare-club-padel/" class="hover:text-slate-950 transition">Comprare Club</a><span>·</span>'
+            '<a href="/it/capannoni-padel/" class="hover:text-slate-950 transition">Capannoni</a><span>·</span>'
+            '<a href="/it/calcolatore-valutazione-club-padel/" class="hover:text-slate-950 transition font-bold text-slate-800">Calcolatore</a><span>·</span>'
+            '<a href="/it/franchising-padel/" class="hover:text-slate-950 transition">Franchising</a><span>·</span>'
+            '<a href="/it/blog/" class="hover:text-slate-950 transition">Blog</a><span>·</span>'
+            '<a href="/" class="hover:text-slate-950 transition">ES</a><span>·</span>'
+            '<a href="/en/" class="hover:text-slate-950 transition">EN</a><span>·</span>'
+            '<a href="/fr/" class="hover:text-slate-950 transition">FR</a>'
         )
     else:
         links = (
@@ -137,8 +188,11 @@ def build_footer(lang: str) -> str:
             '<a href="/comprar-club-padel/" class="hover:text-slate-950 transition">Comprar Club</a><span>·</span>'
             '<a href="/naves-para-padel/" class="hover:text-slate-950 transition">Naves</a><span>·</span>'
             '<a href="/calculadora-valoracion-club-padel/" class="hover:text-slate-950 transition font-bold text-slate-800">Calculadora Valor</a><span>·</span>'
+            '<a href="/franquicias-padel/" class="hover:text-slate-950 transition">Franquicias</a><span>·</span>'
             '<a href="/blog/" class="hover:text-slate-950 transition">Blog</a><span>·</span>'
-            '<a href="/en/" class="hover:text-slate-950 transition">English</a>'
+            '<a href="/en/" class="hover:text-slate-950 transition">EN</a><span>·</span>'
+            '<a href="/fr/" class="hover:text-slate-950 transition">FR</a><span>·</span>'
+            '<a href="/it/" class="hover:text-slate-950 transition">IT</a>'
         )
 
     return f"""  <footer class="w-full border-t border-slate-200 bg-white py-8 mt-12">
@@ -158,7 +212,11 @@ def build_footer(lang: str) -> str:
 def cta_box(lang: str, heading: str, body: str, wa_prefill: str) -> str:
     import urllib.parse
     wa_url = "https://wa.me/34680317486?text=" + urllib.parse.quote(wa_prefill)
-    btn_txt = "Talk to Javier on WhatsApp" if lang == "en" else "Hablar con Javier por WhatsApp"
+    btn_txt = {
+        "en": "Talk to Javier on WhatsApp",
+        "fr": "Parler à Javier sur WhatsApp",
+        "it": "Parla con Javier su WhatsApp",
+    }.get(lang, "Hablar con Javier por WhatsApp")
     return f"""    <div class="mt-12 bg-slate-50 border border-slate-300 rounded-2xl p-6 sm:p-8">
       <h3 class="font-heading font-black text-lg sm:text-xl text-slate-950 mb-2">{escape(heading)}</h3>
       <p class="text-xs sm:text-sm text-slate-600 mb-5 leading-relaxed font-normal">{escape(body)}</p>
