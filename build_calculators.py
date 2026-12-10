@@ -2,7 +2,7 @@
 """Builds interactive B2B SEO/Lead-Magnet calculators (ES & EN) for Padelgree."""
 
 from pathlib import Path
-from _templates import build_head, build_header, build_footer, cta_box
+from _templates import ROUTES_4, build_head, build_header, build_footer, cta_box, route_hreflangs
 
 ROOT = Path(__file__).resolve().parent
 
@@ -78,11 +78,10 @@ def build_valuation_calc(lang: str):
         description=desc,
         canonical=canon,
         keywords="cuanto vale mi club de padel, tasacion club padel, padel club valuation calculator, valorar club padel ebitda",
-        hreflang_es=es_u,
-        hreflang_en=en_u,
         schema_graph=graph,
+        **route_hreflangs("calc_val"),
     )
-    header = build_header(lang, f"/{alt_slug}")
+    header = build_header(lang, alternates=ROUTES_4["calc_val"])
     footer = build_footer(lang)
 
     lbl_courts = "Number of Courts" if is_en else "Número de Pistas"
@@ -317,11 +316,10 @@ def build_warehouse_calc(lang: str):
         description=desc,
         canonical=canon,
         keywords="cuantas pistas padel caben en una nave, altura minima nave padel, padel warehouse court calculator",
-        hreflang_es=es_u,
-        hreflang_en=en_u,
         schema_graph=graph,
+        **route_hreflangs("calc_wh"),
     )
-    header = build_header(lang, f"/{alt_slug}")
+    header = build_header(lang, alternates=ROUTES_4["calc_wh"])
     footer = build_footer(lang)
 
     body = f"""  <main class="max-w-4xl mx-auto px-4 sm:px-6 py-10 sm:py-14 flex-1">

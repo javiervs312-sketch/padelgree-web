@@ -2,9 +2,17 @@
 """Builds the English Blog Hub (/en/blog/) and 5 high-intent English M&A/investment articles."""
 
 from pathlib import Path
-from _templates import build_head, build_header, build_footer, cta_box
+from _templates import ROUTES_4, build_head, build_header, build_footer, cta_box, route_hreflangs
 
 ROOT = Path(__file__).resolve().parent
+
+EN_SLUG_TO_KEY = {
+    "padel-club-valuation-ebitda-multiples": "art_val",
+    "how-to-sell-a-padel-club-off-market": "art_sell",
+    "padel-warehouse-requirements-ceiling-height-lease": "art_wh",
+    "cost-to-build-indoor-padel-club-unit-economics": "art_unit",
+    "buy-padel-club-europe-uk-due-diligence": "art_dd",
+}
 
 EN_ARTICLES = [
     {
@@ -179,6 +187,7 @@ def main():
             },
         ]
 
+        rkey = EN_SLUG_TO_KEY[art["slug"]]
         head = build_head(
             lang="en",
             title=f"{art['title']} | Padelgree",
@@ -186,11 +195,10 @@ def main():
             canonical=canon,
             keywords=art["keywords"],
             og_type="article",
-            hreflang_es=es_canon,
-            hreflang_en=canon,
             schema_graph=graph,
+            **route_hreflangs(rkey),
         )
-        header = build_header("en", f"/blog/{art['es_slug']}/")
+        header = build_header("en", alternates=ROUTES_4[rkey])
         footer = build_footer("en")
         rel_cards = " ".join(
             f'<a href="/en/blog/{o["slug"]}/" class="px-4 py-2 rounded-xl border border-slate-200 hover:border-slate-950 bg-white text-xs font-bold text-slate-900 transition">{o["tag"]} →</a>'
@@ -244,8 +252,6 @@ def main():
         title="Padel M&A and Real Estate Blog | Padelgree",
         description="Institutional guides on padel club EBITDA valuation multiples, confidential off-market sales, indoor warehouse ceiling specs, unit economics, and buy-side due diligence.",
         canonical="https://padelgree.com/en/blog/",
-        hreflang_es="https://padelgree.com/blog/",
-        hreflang_en="https://padelgree.com/en/blog/",
         schema_graph=[{
             "@type": "Blog",
             "@id": "https://padelgree.com/en/blog/#blog",
@@ -254,6 +260,7 @@ def main():
             "inLanguage": "en",
             "publisher": {"@type": "Organization", "name": "Padelgree", "url": "https://padelgree.com"},
         }],
+        **route_hreflangs("blog"),
     )
     cards_html = "\n".join(
         f"""      <a href="/en/blog/{a['slug']}/" class="group block bg-white border border-slate-300 hover:border-slate-950 rounded-2xl p-6 sm:p-7 transition-all duration-200 hover:shadow-xl hover:-translate-y-0.5 flex flex-col justify-between cursor-pointer">
@@ -273,7 +280,7 @@ def main():
         for a in EN_ARTICLES
     )
     hub_html = f"""{hub_head}
-{build_header("en", "/blog/")}
+{build_header("en", alternates=ROUTES_4["blog"])}
   <main class="w-full max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14 flex-1">
     <nav class="flex items-center gap-2 text-xs text-slate-400 mb-6 font-mono">
       <a href="/en/" class="hover:text-slate-950 transition">Home</a><span>/</span>

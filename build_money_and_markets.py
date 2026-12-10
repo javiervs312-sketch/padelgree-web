@@ -2,9 +2,10 @@
 """Builds the 8 ES/EN Transactional Money Pages, 12 Regional Market Hubs, and llm-knowledge.html."""
 
 from pathlib import Path
-from _templates import build_head, build_header, build_footer, cta_box
+from _templates import ROUTES_4, build_head, build_header, build_footer, cta_box, route_hreflangs
 
 ROOT = Path(__file__).resolve().parent
+PATH_TO_KEY = {p: k for k, langs in ROUTES_4.items() for p in langs.values()}
 
 
 def write_page(rel_path: str, html: str):
@@ -16,10 +17,19 @@ def write_page(rel_path: str, html: str):
 def render_money_or_market(cfg: dict):
     lang = cfg["lang"]
     slug = cfg["slug"]
-    canon = f"https://padelgree.com/{slug}"
-    alt = f"https://padelgree.com/{cfg['alt_slug']}" if cfg.get("alt_slug") else None
-    es_url = canon if lang == "es" else alt
-    en_url = canon if lang == "en" else alt
+    path = f"/{slug}"
+    canon = f"https://padelgree.com{path}"
+    rkey = PATH_TO_KEY.get(path)
+    if rkey:
+        href_kwargs = route_hreflangs(rkey)
+        header_alts = ROUTES_4[rkey]
+    else:
+        alt = f"https://padelgree.com/{cfg['alt_slug']}" if cfg.get("alt_slug") else None
+        href_kwargs = {
+            "hreflang_es": canon if lang == "es" else alt,
+            "hreflang_en": canon if lang == "en" else alt,
+        }
+        header_alts = {lang: path}
 
     crumbs_html = []
     schema_crumbs = []
@@ -62,11 +72,10 @@ def render_money_or_market(cfg: dict):
         description=cfg["description"],
         canonical=canon,
         keywords=cfg.get("keywords", ""),
-        hreflang_es=es_url,
-        hreflang_en=en_url,
         schema_graph=graph,
+        **href_kwargs,
     )
-    header = build_header(lang, f"/{cfg['alt_slug']}" if cfg.get("alt_slug") else None)
+    header = build_header(lang, alternates=header_alts)
     footer = build_footer(lang)
     faqs_html = "\n".join(
         f'<div class="bg-white p-5 rounded-xl border border-slate-200">'
@@ -550,7 +559,7 @@ def build_llm_knowledge_html():
             "inLanguage": "es",
         }],
     )
-    header = build_header("es", "/en/")
+    header = build_header("es", alternates={"es": "/llm-knowledge.html", "en": "/en/", "fr": "/fr/", "it": "/it/"})
     footer = build_footer("es")
     html = f"""{head}
 {header}

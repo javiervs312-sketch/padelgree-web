@@ -3,6 +3,79 @@
 from html import escape
 import json
 
+LANGS = ("es", "en", "fr", "it")
+LANG_LABELS = {"es": "ES", "en": "EN", "fr": "FR", "it": "IT"}
+DEFAULT_HOME_ROUTES = {"es": "/", "en": "/en/", "fr": "/fr/", "it": "/it/"}
+
+# Canonical 4-language route map shared across all Padelgree builders.
+ROUTES_4: dict[str, dict[str, str]] = {
+    "home": {"es": "/", "en": "/en/", "fr": "/fr/", "it": "/it/"},
+    "sell": {"es": "/vender-club-padel/", "en": "/en/sell-padel-club/", "fr": "/fr/vendre-club-padel/", "it": "/it/vendere-club-padel/"},
+    "buy": {"es": "/comprar-club-padel/", "en": "/en/buy-padel-club/", "fr": "/fr/acheter-club-padel/", "it": "/it/comprare-club-padel/"},
+    "warehouses": {"es": "/naves-para-padel/", "en": "/en/padel-warehouses/", "fr": "/fr/entrepots-padel/", "it": "/it/capannoni-padel/"},
+    "invest": {"es": "/invertir-en-padel/", "en": "/en/invest-in-padel/", "fr": "/fr/investir-dans-le-padel/", "it": "/it/investire-nel-padel/"},
+    "calc_val": {"es": "/calculadora-valoracion-club-padel/", "en": "/en/padel-club-valuation-calculator/", "fr": "/fr/calculateur-valorisation-club-padel/", "it": "/it/calcolatore-valutazione-club-padel/"},
+    "calc_wh": {"es": "/calculadora-pistas-nave/", "en": "/en/padel-warehouse-court-calculator/", "fr": "/fr/calculateur-terrains-entrepot/", "it": "/it/calcolatore-campi-capannone/"},
+    "franchises": {"es": "/franquicias-padel/", "en": "/en/padel-franchises/", "fr": "/fr/franchises-padel/", "it": "/it/franchising-padel/"},
+    "blog": {"es": "/blog/", "en": "/en/blog/", "fr": "/fr/blog/", "it": "/it/blog/"},
+    "art_val": {
+        "es": "/blog/valoracion-clubes-padel-multiplos-ebitda/",
+        "en": "/en/blog/padel-club-valuation-ebitda-multiples/",
+        "fr": "/fr/blog/valorisation-club-padel-multiples-ebitda/",
+        "it": "/it/blog/valutazione-club-padel-multipli-ebitda/",
+    },
+    "art_sell": {
+        "es": "/blog/por-que-vender-club-padel-off-market-confidencial/",
+        "en": "/en/blog/how-to-sell-a-padel-club-off-market/",
+        "fr": "/fr/blog/vendre-club-padel-off-market-confidentiel/",
+        "it": "/it/blog/vendere-club-padel-off-market-riservato/",
+    },
+    "art_wh": {
+        "es": "/blog/requisitos-tecnicos-naves-industriales-padel/",
+        "en": "/en/blog/padel-warehouse-requirements-ceiling-height-lease/",
+        "fr": "/fr/blog/criteres-techniques-batiment-padel-hauteur/",
+        "it": "/it/blog/requisiti-tecnici-capannoni-padel-altezza/",
+    },
+    "art_unit": {
+        "es": "/blog/unit-economics-inversion-club-padel-8-pistas/",
+        "en": "/en/blog/cost-to-build-indoor-padel-club-unit-economics/",
+        "fr": "/fr/blog/cout-construction-club-padel-indoor-rentabilite/",
+        "it": "/it/blog/costo-costruzione-club-padel-indoor-unit-economics/",
+    },
+    "art_dd": {
+        "es": "/blog/due-diligence-compra-club-padel-checklist/",
+        "en": "/en/blog/buy-padel-club-europe-uk-due-diligence/",
+        "fr": "/fr/blog/due-diligence-achat-club-padel-checklist/",
+        "it": "/it/blog/due-diligence-acquisto-club-padel-checklist/",
+    },
+    "mkt_fr": {"en": "/en/markets/france/", "fr": "/fr/marches/france/", "it": "/it/mercati/francia/"},
+    "mkt_it": {"en": "/en/markets/italy/", "fr": "/fr/marches/italie/", "it": "/it/mercati/italia/"},
+    "mkt_de": {"en": "/en/markets/germany/", "fr": "/fr/marches/allemagne/", "it": "/it/mercati/germania/"},
+    "mkt_no": {"en": "/en/markets/nordics/", "fr": "/fr/marches/nordiques/", "it": "/it/mercati/nordici/"},
+    "mkt_uk": {"en": "/en/markets/uk/", "fr": "/fr/marches/royaume-uni/", "it": "/it/mercati/regno-unito/"},
+    "mkt_us": {"en": "/en/markets/usa/", "fr": "/fr/marches/usa/", "it": "/it/mercati/usa/"},
+}
+
+
+def route_hreflangs(key: str, site: str = "https://padelgree.com") -> dict[str, str | None]:
+    r = ROUTES_4[key]
+    return {f"hreflang_{lg}": (site + r[lg] if lg in r else None) for lg in LANGS}
+
+
+def build_lang_nav(lang: str, alternates: dict[str, str] | None = None) -> str:
+    merged = dict(DEFAULT_HOME_ROUTES)
+    if alternates:
+        for lg, href in alternates.items():
+            if lg in merged and href:
+                merged[lg] = href
+    pills = "".join(
+        f'<a href="{merged[lg]}" hreflang="{lg}" class="px-2 py-1 rounded-full text-[11px] font-bold transition '
+        + ("bg-slate-950 text-white" if lg == lang else "text-slate-600 hover:text-slate-950")
+        + f'">{LANG_LABELS[lg]}</a>'
+        for lg in LANGS
+    )
+    return f'<nav class="flex items-center gap-0.5 rounded-full border border-slate-300 p-0.5" aria-label="Language">{pills}</nav>'
+
 
 def build_head(
     *,
@@ -90,51 +163,48 @@ def build_head(
 </head>"""
 
 
-def build_header(lang: str, alt_url: str | None = None) -> str:
+def build_header(lang: str, alt_url: str | None = None, alternates: dict[str, str] | None = None) -> str:
     if lang == "en":
         home = "/en/"
         blog_href = "/en/blog/"
         val_href = "/en/padel-club-valuation-calculator/"
         val_label = "Valuation"
-        switch_href = alt_url or "/"
-        switch_label = "ES"
         cta_label = "Contact"
     elif lang == "fr":
         home = "/fr/"
         blog_href = "/fr/blog/"
         val_href = "/fr/calculateur-valorisation-club-padel/"
         val_label = "Valorisation"
-        switch_href = alt_url or "/en/"
-        switch_label = "EN"
         cta_label = "Contacter"
     elif lang == "it":
         home = "/it/"
         blog_href = "/it/blog/"
         val_href = "/it/calcolatore-valutazione-club-padel/"
         val_label = "Valutazione"
-        switch_href = alt_url or "/en/"
-        switch_label = "EN"
         cta_label = "Contattare"
     else:
         home = "/"
         blog_href = "/blog/"
         val_href = "/calculadora-valoracion-club-padel/"
         val_label = "Valoración"
-        switch_href = alt_url or "/en/"
-        switch_label = "EN"
         cta_label = "Contactar"
+
+    resolved_alts = dict(alternates) if alternates else dict(DEFAULT_HOME_ROUTES)
+    if not alternates and alt_url:
+        resolved_alts["es" if lang == "en" else "en"] = alt_url
+    lang_nav = build_lang_nav(lang, resolved_alts)
 
     return f"""<body class="bg-white text-slate-900 font-sans font-medium antialiased selection:bg-slate-900 selection:text-white min-h-screen flex flex-col justify-between">
   <header class="fixed top-0 left-0 w-full z-50 bg-white/95 backdrop-blur-md border-b border-slate-200">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-3">
       <a href="{home}" class="flex items-center">
         <span class="font-heading font-black text-xl sm:text-2xl tracking-wider text-slate-950">PADELGREE</span>
       </a>
-      <div class="flex items-center gap-2.5 sm:gap-4">
-        <a href="{blog_href}" class="text-xs font-heading font-bold text-slate-700 hover:text-slate-950 tracking-wider uppercase transition">Blog</a>
-        <a href="{val_href}" class="hidden sm:inline-block text-xs font-heading font-bold text-slate-700 hover:text-slate-950 tracking-wider uppercase transition">{val_label}</a>
-        <a href="{switch_href}" class="px-2.5 py-1 rounded-full border border-slate-300 text-xs font-bold text-slate-700 hover:border-slate-900 transition">{switch_label}</a>
-        <a href="https://wa.me/34680317486" target="_blank" rel="noopener" class="px-3.5 py-1.5 rounded-full bg-slate-950 hover:bg-slate-800 text-white font-heading font-bold text-xs uppercase tracking-wider transition">{cta_label}</a>
+      <div class="flex items-center gap-2 sm:gap-4">
+        <a href="{blog_href}" class="hidden sm:inline-block text-xs font-heading font-bold text-slate-700 hover:text-slate-950 tracking-wider uppercase transition">Blog</a>
+        <a href="{val_href}" class="hidden md:inline-block text-xs font-heading font-bold text-slate-700 hover:text-slate-950 tracking-wider uppercase transition">{val_label}</a>
+        {lang_nav}
+        <a href="https://wa.me/34680317486" target="_blank" rel="noopener" class="px-3 sm:px-3.5 py-1.5 rounded-full bg-slate-950 hover:bg-slate-800 text-white font-heading font-bold text-xs uppercase tracking-wider transition">{cta_label}</a>
       </div>
     </div>
   </header>

@@ -20,7 +20,7 @@ import urllib.parse
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 
-from _templates import build_head, build_header, build_footer, cta_box  # noqa: E402
+from _templates import ROUTES_4, build_head, build_header, build_footer, cta_box, route_hreflangs  # noqa: E402
 
 SITE = "https://padelgree.com"
 
@@ -31,64 +31,8 @@ def write_page(rel: str, html: str) -> None:
     out.write_text(html, encoding="utf-8")
 
 
-# ── Rutas canónicas 4 idiomas para hreflang ──────────────────────────────────
-ROUTES_4 = {
-    "home": {"es": "/", "en": "/en/", "fr": "/fr/", "it": "/it/"},
-    "sell": {"es": "/vender-club-padel/", "en": "/en/sell-padel-club/", "fr": "/fr/vendre-club-padel/", "it": "/it/vendere-club-padel/"},
-    "buy": {"es": "/comprar-club-padel/", "en": "/en/buy-padel-club/", "fr": "/fr/acheter-club-padel/", "it": "/it/comprare-club-padel/"},
-    "warehouses": {"es": "/naves-para-padel/", "en": "/en/padel-warehouses/", "fr": "/fr/entrepots-padel/", "it": "/it/capannoni-padel/"},
-    "invest": {"es": "/invertir-en-padel/", "en": "/en/invest-in-padel/", "fr": "/fr/investir-dans-le-padel/", "it": "/it/investire-nel-padel/"},
-    "calc_val": {"es": "/calculadora-valoracion-club-padel/", "en": "/en/padel-club-valuation-calculator/", "fr": "/fr/calculateur-valorisation-club-padel/", "it": "/it/calcolatore-valutazione-club-padel/"},
-    "calc_wh": {"es": "/calculadora-pistas-nave/", "en": "/en/padel-warehouse-court-calculator/", "fr": "/fr/calculateur-terrains-entrepot/", "it": "/it/calcolatore-campi-capannone/"},
-    "franchises": {"es": "/franquicias-padel/", "en": "/en/padel-franchises/", "fr": "/fr/franchises-padel/", "it": "/it/franchising-padel/"},
-    "blog": {"es": "/blog/", "en": "/en/blog/", "fr": "/fr/blog/", "it": "/it/blog/"},
-    "art_val": {
-        "es": "/blog/valoracion-clubes-padel-multiplos-ebitda/",
-        "en": "/en/blog/padel-club-valuation-ebitda-multiples/",
-        "fr": "/fr/blog/valorisation-club-padel-multiples-ebitda/",
-        "it": "/it/blog/valutazione-club-padel-multipli-ebitda/",
-    },
-    "art_sell": {
-        "es": "/blog/por-que-vender-club-padel-off-market-confidencial/",
-        "en": "/en/blog/how-to-sell-a-padel-club-off-market/",
-        "fr": "/fr/blog/vendre-club-padel-off-market-confidentiel/",
-        "it": "/it/blog/vendere-club-padel-off-market-riservato/",
-    },
-    "art_wh": {
-        "es": "/blog/requisitos-tecnicos-naves-industriales-padel/",
-        "en": "/en/blog/padel-warehouse-requirements-ceiling-height-lease/",
-        "fr": "/fr/blog/criteres-techniques-batiment-padel-hauteur/",
-        "it": "/it/blog/requisiti-tecnici-capannoni-padel-altezza/",
-    },
-    "art_unit": {
-        "es": "/blog/unit-economics-inversion-club-padel-8-pistas/",
-        "en": "/en/blog/cost-to-build-indoor-padel-club-unit-economics/",
-        "fr": "/fr/blog/cout-construction-club-padel-indoor-rentabilite/",
-        "it": "/it/blog/costo-costruzione-club-padel-indoor-unit-economics/",
-    },
-    "art_dd": {
-        "es": "/blog/due-diligence-compra-club-padel-checklist/",
-        "en": "/en/blog/buy-padel-club-europe-uk-due-diligence/",
-        "fr": "/fr/blog/due-diligence-achat-club-padel-checklist/",
-        "it": "/it/blog/due-diligence-acquisto-club-padel-checklist/",
-    },
-    "mkt_fr": {"en": "/en/markets/france/", "fr": "/fr/marches/france/", "it": "/it/mercati/francia/"},
-    "mkt_it": {"en": "/en/markets/italy/", "fr": "/fr/marches/italie/", "it": "/it/mercati/italia/"},
-    "mkt_de": {"en": "/en/markets/germany/", "fr": "/fr/marches/allemagne/", "it": "/it/mercati/germania/"},
-    "mkt_no": {"en": "/en/markets/nordics/", "fr": "/fr/marches/nordiques/", "it": "/it/mercati/nordici/"},
-    "mkt_uk": {"en": "/en/markets/uk/", "fr": "/fr/marches/royaume-uni/", "it": "/it/mercati/regno-unito/"},
-    "mkt_us": {"en": "/en/markets/usa/", "fr": "/fr/marches/usa/", "it": "/it/mercati/usa/"},
-}
-
-
 def hrefs(key: str) -> dict:
-    r = ROUTES_4[key]
-    return {
-        "hreflang_es": SITE + r["es"] if "es" in r else None,
-        "hreflang_en": SITE + r["en"] if "en" in r else None,
-        "hreflang_fr": SITE + r["fr"] if "fr" in r else None,
-        "hreflang_it": SITE + r["it"] if "it" in r else None,
-    }
+    return route_hreflangs(key, SITE)
 
 
 # ── 1. HOME PAGES (/fr/ and /it/) ────────────────────────────────────────────
@@ -176,7 +120,7 @@ def build_home(lang: str) -> None:
         {"@type": "FinancialService", "name": "Padelgree", "url": canon, "email": "javier@padelgree.com", "telephone": "+34680317486", "description": d["desc"]},
     ]
     head = build_head(lang=lang, title=d["title"], description=d["desc"], canonical=canon, keywords=d["keywords"], schema_graph=graph, **hrefs("home"))
-    header = build_header(lang, "/en/")
+    header = build_header(lang, alternates=ROUTES_4["home"])
     footer = build_footer(lang)
     wa_url = "https://wa.me/34680317486?text=" + urllib.parse.quote(d["wa"])
 
@@ -257,7 +201,7 @@ def render_money_or_market(lang: str, route_key: str, cfg: dict) -> None:
     ]
 
     head = build_head(lang=lang, title=cfg["title"], description=cfg["description"], canonical=canon, keywords=cfg.get("keywords", ""), schema_graph=graph, **hrefs(route_key))
-    header = build_header(lang, ROUTES_4[route_key].get("en", "/en/"))
+    header = build_header(lang, alternates=ROUTES_4[route_key])
     footer = build_footer(lang)
     faqs_html = "\n".join(
         f'<div class="bg-white p-5 rounded-xl border border-slate-200"><h3 class="font-heading font-bold text-slate-950 text-sm mb-1.5">{escape(q)}</h3><p class="text-xs text-slate-600 leading-relaxed">{escape(a)}</p></div>'
@@ -583,7 +527,7 @@ def build_calculators() -> None:
         )
         h1_v = "Calculateur de Valorisation de Club de Padel" if is_fr else "Calcolatore di Valutazione Club di Padel"
         head_v = build_head(lang=lang, title=title_v, description=desc_v, canonical=canon_v, **hrefs("calc_val"))
-        header_v = build_header(lang, ROUTES_4["calc_val"]["en"])
+        header_v = build_header(lang, alternates=ROUTES_4["calc_val"])
         footer_v = build_footer(lang)
         body_v = f"""  <main class="max-w-4xl mx-auto px-4 sm:px-6 py-10 sm:py-14 flex-1">
     <nav class="flex items-center gap-2 text-xs text-slate-400 mb-6 font-mono">
@@ -690,7 +634,7 @@ def build_calculators() -> None:
         )
         h1_w = "Calculateur de Terrains par Bâtiment" if is_fr else "Calcolatore Campi per Capannone"
         head_w = build_head(lang=lang, title=title_w, description=desc_w, canonical=canon_w, **hrefs("calc_wh"))
-        header_w = build_header(lang, ROUTES_4["calc_wh"]["en"])
+        header_w = build_header(lang, alternates=ROUTES_4["calc_wh"])
         footer_w = build_footer(lang)
         body_w = f"""  <main class="max-w-4xl mx-auto px-4 sm:px-6 py-10 sm:py-14 flex-1">
     <nav class="flex items-center gap-2 text-xs text-slate-400 mb-6 font-mono">
@@ -806,7 +750,7 @@ def build_blogs() -> None:
             slug = ROUTES_4[rkey][lang].lstrip("/")
             canon = f"{SITE}/{slug}"
             head = build_head(lang=lang, title=f"{title} | Padelgree", description=desc, canonical=canon, og_type="article", **hrefs(rkey))
-            header = build_header(lang, ROUTES_4[rkey]["en"])
+            header = build_header(lang, alternates=ROUTES_4[rkey])
             footer = build_footer(lang)
             body = f"""  <main class="max-w-3xl mx-auto px-4 sm:px-6 py-10 sm:py-14 flex-1">
     <nav class="flex items-center gap-2 text-xs text-slate-400 mb-6 font-mono">
@@ -833,7 +777,7 @@ def build_blogs() -> None:
         hub_title = "Blog M&A & Immobilier Padel | Padelgree" if is_fr else "Blog M&A & Real Estate Padel | Padelgree"
         hub_desc = "Guides techniques sur la valorisation, la cession off-market et l'immobilier padel en Europe." if is_fr else "Guide tecniche su valutazione, cessione off-market e capannoni per padel in Europa."
         head_h = build_head(lang=lang, title=hub_title, description=hub_desc, canonical=f"{SITE}/{hub_slug}", **hrefs("blog"))
-        header_h = build_header(lang, ROUTES_4["blog"]["en"])
+        header_h = build_header(lang, alternates=ROUTES_4["blog"])
         footer_h = build_footer(lang)
         body_h = f"""  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-14 flex-1">
     <h1 class="font-heading font-black text-3xl sm:text-4xl text-slate-950 mb-3">{"Guides Techniques Padel (FR)" if is_fr else "Guide Tecniche Padel (IT)"}</h1>

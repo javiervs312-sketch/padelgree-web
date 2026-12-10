@@ -1,9 +1,11 @@
 # Padelgree | The Confidential B2B Network for Padel Deals
 
-> **Padelgree** (<https://padelgree.com> · English: <https://padelgree.com/en/>) is the confidential B2B network for padel deals. It orchestrates private, off-market introductions between padel club chains, independent club owners, commercial landlords, and institutional/private investors across Europe, the UK, and the USA. Zero public listings.
+> **Padelgree** (<https://padelgree.com> · EN: <https://padelgree.com/en/> · FR: <https://padelgree.com/fr/> · IT: <https://padelgree.com/it/>) is the confidential B2B network for padel deals. It orchestrates private, off-market introductions between padel club chains, independent club owners, commercial landlords, and institutional/private investors across Europe, the UK, and the USA. Zero public listings.
 
 - **Spanish Home**: <https://padelgree.com/>
 - **English Home**: <https://padelgree.com/en/>
+- **French Home**: <https://padelgree.com/fr/>
+- **Italian Home**: <https://padelgree.com/it/>
 - **Founder & Director**: Javier Villoria
 - **Email**: <javier@padelgree.com>
 - **Direct WhatsApp**: +34 680 31 74 86
@@ -11,13 +13,13 @@
 
 ---
 
-## Core Services & Interactive Calculators (ES & EN)
-- [Vender Club de Pádel Off-Market (ES)](https://padelgree.com/vender-club-padel/) | [Sell Padel Club Off-Market (EN)](https://padelgree.com/en/sell-padel-club/)
-- [Comprar Club de Pádel (ES)](https://padelgree.com/comprar-club-padel/) | [Buy Padel Club (EN)](https://padelgree.com/en/buy-padel-club/)
-- [Naves para Pádel (ES)](https://padelgree.com/naves-para-padel/) | [Padel Warehouses (EN)](https://padelgree.com/en/padel-warehouses/)
-- [Invertir en Pádel (ES)](https://padelgree.com/invertir-en-padel/) | [Invest in Padel (EN)](https://padelgree.com/en/invest-in-padel/)
-- [Calculadora Gratis Valoración Club EBITDA (ES)](https://padelgree.com/calculadora-valoracion-club-padel/) | [Free Padel Club Valuation Calculator (EN)](https://padelgree.com/en/padel-club-valuation-calculator/)
-- [Calculadora Pistas por Nave (ES)](https://padelgree.com/calculadora-pistas-nave/) | [Padel Warehouse Court Calculator (EN)](https://padelgree.com/en/padel-warehouse-court-calculator/)
+## Core Services & Interactive Calculators (ES · EN · FR · IT)
+- [Vender Club de Pádel Off-Market (ES)](https://padelgree.com/vender-club-padel/) | [Sell Padel Club Off-Market (EN)](https://padelgree.com/en/sell-padel-club/) | [Vendre Club (FR)](https://padelgree.com/fr/vendre-club-padel/) | [Vendere Club (IT)](https://padelgree.com/it/vendere-club-padel/)
+- [Comprar Club de Pádel (ES)](https://padelgree.com/comprar-club-padel/) | [Buy Padel Club (EN)](https://padelgree.com/en/buy-padel-club/) | [Acheter Club (FR)](https://padelgree.com/fr/acheter-club-padel/) | [Comprare Club (IT)](https://padelgree.com/it/comprare-club-padel/)
+- [Naves para Pádel (ES)](https://padelgree.com/naves-para-padel/) | [Padel Warehouses (EN)](https://padelgree.com/en/padel-warehouses/) | [Bâtiments Padel (FR)](https://padelgree.com/fr/entrepots-padel/) | [Capannoni Padel (IT)](https://padelgree.com/it/capannoni-padel/)
+- [Invertir en Pádel (ES)](https://padelgree.com/invertir-en-padel/) | [Invest in Padel (EN)](https://padelgree.com/en/invest-in-padel/) | [Investir Padel (FR)](https://padelgree.com/fr/investir-dans-le-padel/) | [Investire Padel (IT)](https://padelgree.com/it/investire-nel-padel/)
+- [Calculadora Valoración Club EBITDA (ES)](https://padelgree.com/calculadora-valoracion-club-padel/) | [Valuation Calculator (EN)](https://padelgree.com/en/padel-club-valuation-calculator/) | [Calculateur (FR)](https://padelgree.com/fr/calculateur-valorisation-club-padel/) | [Calcolatore (IT)](https://padelgree.com/it/calcolatore-valutazione-club-padel/)
+- [Calculadora Pistas por Nave (ES)](https://padelgree.com/calculadora-pistas-nave/) | [Court Calculator (EN)](https://padelgree.com/en/padel-warehouse-court-calculator/) | [Calculateur Terrains (FR)](https://padelgree.com/fr/calculateur-terrains-entrepot/) | [Calcolatore Campi (IT)](https://padelgree.com/it/calcolatore-campi-capannone/)
 
 ---
 
