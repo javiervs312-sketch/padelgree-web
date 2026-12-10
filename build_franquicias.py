@@ -41,23 +41,24 @@ from dataset_franquicias import FRANQUICIAS  # noqa: E402
 from franquicias_i18n import COUNTRY_NAMES, MODELO_NAMES, PHRASE_MAPS  # noqa: E402
 
 SITE = "https://padelgree.com"
-LANGS = ("es", "en", "fr", "it")
+LANGS = ("es", "en", "fr", "it", "de")
 HUB_PATH = {
     "es": "/franquicias-padel/",
     "en": "/en/padel-franchises/",
     "fr": "/fr/franchises-padel/",
     "it": "/it/franchising-padel/",
+    "de": "/de/padel-franchises/",
 }
-OG_LOCALE = {"es": "es_ES", "en": "en_US", "fr": "fr_FR", "it": "it_IT"}
+OG_LOCALE = {"es": "es_ES", "en": "en_US", "fr": "fr_FR", "it": "it_IT", "de": "de_DE"}
 WA = "34680317486"
 
 MODELO_NAMES = dict(MODELO_NAMES)
 MODELO_NAMES.update({
-    "Boutique & Ultra-Lujo": {"en": "Boutique & Ultra-Luxury", "fr": "Boutique & Ultra-Luxe", "it": "Boutique & Ultra-Lusso"},
-    "Red Corporativa Propia": {"en": "Corporate-Owned Network", "fr": "Réseau Corporatif Propre", "it": "Rete Aziendale Diretta"},
-    "Academia & Pro-Shop": {"en": "Academy & Pro-Shop", "fr": "Académie & Pro-Shop", "it": "Accademia & Pro-Shop"},
-    "Franquicia Llave en Mano": {"en": "Turnkey Franchise", "fr": "Franchise Clé en Main", "it": "Franchising Chiavi in Mano"},
-    "Club 100% Automatizado 24/7": {"en": "24/7 Fully Automated Club", "fr": "Club 100 % Automatisé 24/7", "it": "Club 100% Automatizzato 24/7"},
+    "Boutique & Ultra-Lujo": {"en": "Boutique & Ultra-Luxury", "fr": "Boutique & Ultra-Luxe", "it": "Boutique & Ultra-Lusso", "de": "Boutique & Ultra-Luxus"},
+    "Red Corporativa Propia": {"en": "Corporate-Owned Network", "fr": "Réseau Corporatif Propre", "it": "Rete Aziendale Diretta", "de": "Eigenbetriebenes Netzwerk"},
+    "Academia & Pro-Shop": {"en": "Academy & Pro-Shop", "fr": "Académie & Pro-Shop", "it": "Accademia & Pro-Shop", "de": "Akademie & Pro-Shop"},
+    "Franquicia Llave en Mano": {"en": "Turnkey Franchise", "fr": "Franchise Clé en Main", "it": "Franchising Chiavi in Mano", "de": "Schlüsselfertiges Franchise"},
+    "Club 100% Automatizado 24/7": {"en": "24/7 Fully Automated Club", "fr": "Club 100 % Automatisé 24/7", "it": "Club 100% Automatizzato 24/7", "de": "100 % Automatisierter 24/7-Club"},
 })
 
 T = {
@@ -258,6 +259,55 @@ T = {
              "Le catene acquistano club in linea con il loro numero di campi, posizione e contratto d'affitto. Padelgree prepara un teaser anonimo e lo presenta solo agli operatori adatti, senza annunci pubblici."),
         ],
     },
+    "de": {
+        "home": "Start", "dir": "Padel-Franchises",
+        "contact": "Kontakt",
+        "hq": "Hauptsitz", "founders": "Gründer", "clubs": "Clubs / Standorte", "courts": "Courts",
+        "software": "Buchungssoftware", "inv": "Durchschn. Investment", "model": "Modell",
+        "official": "Offizielle Website", "summary": "Betreiberprofil",
+        "sedes": "Referenzstandorte & Anlagen", "sedes_in": "Standorte in {ciudad}, {pais}",
+        "sedes_extra": "+ {cnt} weitere Standorte im Netzwerk.",
+        "exp": "Expansionsmodell", "contract": "Vertragsart", "profile": "Idealer Club oder Halle",
+        "fees": "Eintrittsgebühr & Royalties", "diff": "Wettbewerbsvorteil",
+        "tech": "Anlagen & Ausstattung", "t_courts": "Courts & Überdachung", "t_soft": "Software & App",
+        "t_auto": "Automatisierung & Zutritt", "t_rec": "Kamera & Streaming", "t_hosp": "Gastronomie & Pro-Shop",
+        "peers": "Weitere Padel-Ketten & Franchises", "peers_all": "Alle {n} Franchises ansehen →",
+        "faq": "Häufige Fragen",
+        "q1": "Wie viele Standorte und Courts betreibt {nombre}?",
+        "a1": "{nombre} betreibt {num_clubs} mit geschätzt {num_pistas} in {pais}.",
+        "q2": "Welche Buchungssoftware nutzt {nombre}?",
+        "a2": "{nombre} verwaltet die Buchungen über {software}.",
+        "q3": "Wie kann man {nombre} einen Club oder eine Halle vorstellen?",
+        "a3": "Expansionsprofil: {perfil}. Passt Ihr Club oder Ihre Halle, bereitet Padelgree eine vertrauliche Vorstellung ohne öffentliche Inserate vor.",
+        "cta_h": "Passt Ihr Club oder Ihre Halle zu {nombre}?",
+        "cta_b": "Padelgree verbindet Clubeigentümer, Hallenbesitzer und Investoren diskret mit expandierenden Padel-Ketten. Schildern Sie uns Ihr Objekt für einen Abgleich.",
+        "cta_wa": "Hallo Javier, ich habe {nombre} im Padelgree-Franchise-Verzeichnis gesehen und möchte einen Fall besprechen.",
+        "wa_btn": "Mit Javier auf WhatsApp sprechen",
+        "services": "Padelgree Services",
+        "updated": "Daten geprüft 2026. Quellen: offizielle Websites und Fachpresse.",
+        "title": "{nombre} ({pais}) | Padel-Kette & Franchise",
+        "title_short": "{nombre} ({pais}) | Padel-Kette",
+        "desc": "{nombre} ({pais}): {num_clubs}, {num_pistas}, Buchung über {software}, Modell {modelo} und Investment für einen Padel-Club.",
+        "hub_title": "Verzeichnis der Padel-Ketten & Franchises ({n} Betreiber)",
+        "hub_desc": "Verzeichnis und Vergleich von {n} Padel-Ketten und Franchises: Hallenanforderungen, Investment, Royalties und Buchungssoftware.",
+        "hub_kicker": "Verzeichnis 2026",
+        "hub_h1": "Padel-Franchises und Club-Ketten",
+        "hub_intro": "{n} Betreiber in {c} Ländern. Hauptsitz, Clubs und Courts, Software, Expansionsmodell und durchschnittliches Investment. Ideal für Clubverkauf, Hallenvermietung oder Co-Investment.",
+        "stat_ops": "Betreiber", "stat_countries": "Länder", "stat_fr": "Franchise & Turnkey",
+        "search": "Nach Name, Stadt oder Software suchen", "all_countries": "Alle Länder",
+        "no_results": "Kein Betreiber entspricht der Suche.",
+        "hub_cta_h": "Club an eine Kette verkaufen oder im Franchise eröffnen?",
+        "hub_cta_b": "Wir kennen die Einkaufs- und Standortkriterien der führenden Padel-Ketten, zeigen passende Partner und bereiten die vertrauliche Ansprache vor.",
+        "hub_cta_wa": "Hallo Javier, ich habe das Padelgree Padel-Franchise-Verzeichnis gesehen und möchte ein Projekt besprechen.",
+        "hub_faq": [
+            ("Wie viele Padel-Franchises und Ketten sind im Verzeichnis?",
+             "Das Verzeichnis umfasst {n} Betreiber aus {c} Ländern mit Daten zu Standorten, Courts, Software und Expansionsmodell."),
+            ("Welches Land hat die meisten Padel-Ketten?",
+             "{top_country} führt mit {top_n} Betreibern, gefolgt von {second_country} mit {second_n}."),
+            ("Wie verkauft man einen Padel-Club an eine Kette?",
+             "Ketten kaufen Clubs passend zu Court-Anzahl, Lage und Mietvertrag. Padelgree erstellt einen anonymen Teaser und spricht nur passende Betreiber vertraulich an."),
+        ],
+    },
 }
 
 SERVICES = {
@@ -274,10 +324,13 @@ SERVICES["fr"] = [("/fr/vendre-club-padel/", "Vendre un club"), ("/fr/acheter-cl
 SERVICES["it"] = [("/it/vendere-club-padel/", "Vendere un club"), ("/it/comprare-club-padel/", "Comprare un club"),
                   ("/it/capannoni-padel/", "Capannoni per padel"), ("/it/investire-nel-padel/", "Investire nel padel"),
                   ("/it/calcolatore-valutazione-club-padel/", "Calcolatore di valutazione")]
+SERVICES["de"] = [("/de/padel-club-verkaufen/", "Club verkaufen"), ("/de/padel-club-kaufen/", "Club kaufen"),
+                  ("/de/padel-hallen/", "Padel-Hallen"), ("/de/in-padel-investieren/", "In Padel investieren"),
+                  ("/de/padel-club-bewertungsrechner/", "Bewertungsrechner")]
 
-HOME = {"es": "/", "en": "/en/", "fr": "/fr/", "it": "/it/"}
-BLOG = {"es": "/blog/", "en": "/en/blog/", "fr": "/fr/blog/", "it": "/it/blog/"}
-LANG_LABEL = {"es": "ES", "en": "EN", "fr": "FR", "it": "IT"}
+HOME = {"es": "/", "en": "/en/", "fr": "/fr/", "it": "/it/", "de": "/de/"}
+BLOG = {"es": "/blog/", "en": "/en/blog/", "fr": "/fr/blog/", "it": "/it/blog/", "de": "/de/blog/"}
+LANG_LABEL = {"es": "ES", "en": "EN", "fr": "FR", "it": "IT", "de": "DE"}
 
 
 def loc_country(pais: str, lang: str) -> str:
@@ -365,18 +418,18 @@ def head(*, lang: str, title: str, desc: str, canonical: str, alternates: dict, 
 def header(lang: str, alternates: dict) -> str:
     t = T[lang]
     pills = "".join(
-        f'<a href="{alternates[lg]}" hreflang="{lg}" class="px-2 py-1 rounded-full text-[11px] font-bold transition '
+        f'<a href="{alternates[lg]}" hreflang="{lg}" class="px-1.5 sm:px-2 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-[11px] font-bold transition '
         + ("bg-slate-950 text-white" if lg == lang else "text-slate-600 hover:text-slate-950")
         + f'">{LANG_LABEL[lg]}</a>'
         for lg in LANGS
     )
     return f"""<body class="bg-white text-slate-900 font-sans font-medium antialiased selection:bg-slate-900 selection:text-white min-h-screen flex flex-col justify-between">
   <header class="fixed top-0 left-0 w-full z-50 bg-white/95 backdrop-blur-md border-b border-slate-200">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-3">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2">
       <a href="{HOME[lang]}" class="flex items-center">
-        <span class="font-heading font-black text-xl sm:text-2xl tracking-wider text-slate-950">PADELGREE</span>
+        <span class="font-heading font-black text-lg sm:text-2xl tracking-wider text-slate-950">PADELGREE</span>
       </a>
-      <div class="flex items-center gap-2 sm:gap-4">
+      <div class="flex items-center gap-1.5 sm:gap-4">
         <a href="{BLOG[lang]}" class="hidden sm:inline-block text-xs font-heading font-bold text-slate-700 hover:text-slate-950 tracking-wider uppercase transition">Blog</a>
         <nav class="flex items-center gap-0.5 rounded-full border border-slate-300 p-0.5" aria-label="Language">{pills}</nav>
         <a href="https://wa.me/{WA}" target="_blank" rel="noopener" class="hidden sm:inline-block px-3.5 py-1.5 rounded-full bg-slate-950 hover:bg-slate-800 text-white font-heading font-bold text-xs uppercase tracking-wider transition">{t['contact']}</a>
@@ -475,6 +528,9 @@ def localized_texts(f: dict, lang: str) -> tuple[str, str]:
     if lang == "fr":
         return (f"{modelo.capitalize()} exploitant {clubs} et {pistas} en {pais}.",
                 f"{nombre} est un réseau de padel basé à {ciudad} ({pais}). Il exploite {clubs} avec environ {pistas} et utilise {soft} pour les réservations.")
+    if lang == "de":
+        return (f"{modelo} mit {clubs} und {pistas} in {pais}.",
+                f"{nombre} ist ein Padel-Betreiber mit Sitz in {ciudad} ({pais}). Das Netzwerk betreibt {clubs} mit rund {pistas} und nutzt {soft} für Platzbuchungen.")
     return (f"{modelo.capitalize()} con {clubs} e {pistas} in {pais}.",
             f"{nombre} è una rete di padel con sede a {ciudad} ({pais}). Gestisce {clubs} con circa {pistas} e usa {soft} per le prenotazioni.")
 

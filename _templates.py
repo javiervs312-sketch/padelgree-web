@@ -3,57 +3,62 @@
 from html import escape
 import json
 
-LANGS = ("es", "en", "fr", "it")
-LANG_LABELS = {"es": "ES", "en": "EN", "fr": "FR", "it": "IT"}
-DEFAULT_HOME_ROUTES = {"es": "/", "en": "/en/", "fr": "/fr/", "it": "/it/"}
+LANGS = ("es", "en", "fr", "it", "de")
+LANG_LABELS = {"es": "ES", "en": "EN", "fr": "FR", "it": "IT", "de": "DE"}
+DEFAULT_HOME_ROUTES = {"es": "/", "en": "/en/", "fr": "/fr/", "it": "/it/", "de": "/de/"}
 
-# Canonical 4-language route map shared across all Padelgree builders.
+# Canonical 5-language route map shared across all Padelgree builders.
 ROUTES_4: dict[str, dict[str, str]] = {
-    "home": {"es": "/", "en": "/en/", "fr": "/fr/", "it": "/it/"},
-    "sell": {"es": "/vender-club-padel/", "en": "/en/sell-padel-club/", "fr": "/fr/vendre-club-padel/", "it": "/it/vendere-club-padel/"},
-    "buy": {"es": "/comprar-club-padel/", "en": "/en/buy-padel-club/", "fr": "/fr/acheter-club-padel/", "it": "/it/comprare-club-padel/"},
-    "warehouses": {"es": "/naves-para-padel/", "en": "/en/padel-warehouses/", "fr": "/fr/entrepots-padel/", "it": "/it/capannoni-padel/"},
-    "invest": {"es": "/invertir-en-padel/", "en": "/en/invest-in-padel/", "fr": "/fr/investir-dans-le-padel/", "it": "/it/investire-nel-padel/"},
-    "calc_val": {"es": "/calculadora-valoracion-club-padel/", "en": "/en/padel-club-valuation-calculator/", "fr": "/fr/calculateur-valorisation-club-padel/", "it": "/it/calcolatore-valutazione-club-padel/"},
-    "calc_wh": {"es": "/calculadora-pistas-nave/", "en": "/en/padel-warehouse-court-calculator/", "fr": "/fr/calculateur-terrains-entrepot/", "it": "/it/calcolatore-campi-capannone/"},
-    "franchises": {"es": "/franquicias-padel/", "en": "/en/padel-franchises/", "fr": "/fr/franchises-padel/", "it": "/it/franchising-padel/"},
-    "blog": {"es": "/blog/", "en": "/en/blog/", "fr": "/fr/blog/", "it": "/it/blog/"},
+    "home": {"es": "/", "en": "/en/", "fr": "/fr/", "it": "/it/", "de": "/de/"},
+    "sell": {"es": "/vender-club-padel/", "en": "/en/sell-padel-club/", "fr": "/fr/vendre-club-padel/", "it": "/it/vendere-club-padel/", "de": "/de/padel-club-verkaufen/"},
+    "buy": {"es": "/comprar-club-padel/", "en": "/en/buy-padel-club/", "fr": "/fr/acheter-club-padel/", "it": "/it/comprare-club-padel/", "de": "/de/padel-club-kaufen/"},
+    "warehouses": {"es": "/naves-para-padel/", "en": "/en/padel-warehouses/", "fr": "/fr/entrepots-padel/", "it": "/it/capannoni-padel/", "de": "/de/padel-hallen/"},
+    "invest": {"es": "/invertir-en-padel/", "en": "/en/invest-in-padel/", "fr": "/fr/investir-dans-le-padel/", "it": "/it/investire-nel-padel/", "de": "/de/in-padel-investieren/"},
+    "calc_val": {"es": "/calculadora-valoracion-club-padel/", "en": "/en/padel-club-valuation-calculator/", "fr": "/fr/calculateur-valorisation-club-padel/", "it": "/it/calcolatore-valutazione-club-padel/", "de": "/de/padel-club-bewertungsrechner/"},
+    "calc_wh": {"es": "/calculadora-pistas-nave/", "en": "/en/padel-warehouse-court-calculator/", "fr": "/fr/calculateur-terrains-entrepot/", "it": "/it/calcolatore-campi-capannone/", "de": "/de/padel-hallen-plaetze-rechner/"},
+    "franchises": {"es": "/franquicias-padel/", "en": "/en/padel-franchises/", "fr": "/fr/franchises-padel/", "it": "/it/franchising-padel/", "de": "/de/padel-franchises/"},
+    "blog": {"es": "/blog/", "en": "/en/blog/", "fr": "/fr/blog/", "it": "/it/blog/", "de": "/de/blog/"},
     "art_val": {
         "es": "/blog/valoracion-clubes-padel-multiplos-ebitda/",
         "en": "/en/blog/padel-club-valuation-ebitda-multiples/",
         "fr": "/fr/blog/valorisation-club-padel-multiples-ebitda/",
         "it": "/it/blog/valutazione-club-padel-multipli-ebitda/",
+        "de": "/de/blog/padel-club-bewertung-ebitda-multiples/",
     },
     "art_sell": {
         "es": "/blog/por-que-vender-club-padel-off-market-confidencial/",
         "en": "/en/blog/how-to-sell-a-padel-club-off-market/",
         "fr": "/fr/blog/vendre-club-padel-off-market-confidentiel/",
         "it": "/it/blog/vendere-club-padel-off-market-riservato/",
+        "de": "/de/blog/padel-club-off-market-vertraulich-verkaufen/",
     },
     "art_wh": {
         "es": "/blog/requisitos-tecnicos-naves-industriales-padel/",
         "en": "/en/blog/padel-warehouse-requirements-ceiling-height-lease/",
         "fr": "/fr/blog/criteres-techniques-batiment-padel-hauteur/",
         "it": "/it/blog/requisiti-tecnici-capannoni-padel-altezza/",
+        "de": "/de/blog/technische-anforderungen-padel-halle-hoehe/",
     },
     "art_unit": {
         "es": "/blog/unit-economics-inversion-club-padel-8-pistas/",
         "en": "/en/blog/cost-to-build-indoor-padel-club-unit-economics/",
         "fr": "/fr/blog/cout-construction-club-padel-indoor-rentabilite/",
         "it": "/it/blog/costo-costruzione-club-padel-indoor-unit-economics/",
+        "de": "/de/blog/baukosten-indoor-padel-club-unit-economics/",
     },
     "art_dd": {
         "es": "/blog/due-diligence-compra-club-padel-checklist/",
         "en": "/en/blog/buy-padel-club-europe-uk-due-diligence/",
         "fr": "/fr/blog/due-diligence-achat-club-padel-checklist/",
         "it": "/it/blog/due-diligence-acquisto-club-padel-checklist/",
+        "de": "/de/blog/due-diligence-padel-club-kauf-checkliste/",
     },
-    "mkt_fr": {"en": "/en/markets/france/", "fr": "/fr/marches/france/", "it": "/it/mercati/francia/"},
-    "mkt_it": {"en": "/en/markets/italy/", "fr": "/fr/marches/italie/", "it": "/it/mercati/italia/"},
-    "mkt_de": {"en": "/en/markets/germany/", "fr": "/fr/marches/allemagne/", "it": "/it/mercati/germania/"},
-    "mkt_no": {"en": "/en/markets/nordics/", "fr": "/fr/marches/nordiques/", "it": "/it/mercati/nordici/"},
-    "mkt_uk": {"en": "/en/markets/uk/", "fr": "/fr/marches/royaume-uni/", "it": "/it/mercati/regno-unito/"},
-    "mkt_us": {"en": "/en/markets/usa/", "fr": "/fr/marches/usa/", "it": "/it/mercati/usa/"},
+    "mkt_fr": {"en": "/en/markets/france/", "fr": "/fr/marches/france/", "it": "/it/mercati/francia/", "de": "/de/maerkte/frankreich/"},
+    "mkt_it": {"en": "/en/markets/italy/", "fr": "/fr/marches/italie/", "it": "/it/mercati/italia/", "de": "/de/maerkte/italien/"},
+    "mkt_de": {"en": "/en/markets/germany/", "fr": "/fr/marches/allemagne/", "it": "/it/mercati/germania/", "de": "/de/maerkte/deutschland/"},
+    "mkt_no": {"en": "/en/markets/nordics/", "fr": "/fr/marches/nordiques/", "it": "/it/mercati/nordici/", "de": "/de/maerkte/skandinavien/"},
+    "mkt_uk": {"en": "/en/markets/uk/", "fr": "/fr/marches/royaume-uni/", "it": "/it/mercati/regno-unito/", "de": "/de/maerkte/grossbritannien/"},
+    "mkt_us": {"en": "/en/markets/usa/", "fr": "/fr/marches/usa/", "it": "/it/mercati/usa/", "de": "/de/maerkte/usa/"},
 }
 
 
@@ -69,7 +74,7 @@ def build_lang_nav(lang: str, alternates: dict[str, str] | None = None) -> str:
             if lg in merged and href:
                 merged[lg] = href
     pills = "".join(
-        f'<a href="{merged[lg]}" hreflang="{lg}" class="px-2 py-1 rounded-full text-[11px] font-bold transition '
+        f'<a href="{merged[lg]}" hreflang="{lg}" class="px-1.5 sm:px-2 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-[11px] font-bold transition '
         + ("bg-slate-950 text-white" if lg == lang else "text-slate-600 hover:text-slate-950")
         + f'">{LANG_LABELS[lg]}</a>'
         for lg in LANGS
@@ -89,6 +94,7 @@ def build_head(
     hreflang_en: str | None = None,
     hreflang_fr: str | None = None,
     hreflang_it: str | None = None,
+    hreflang_de: str | None = None,
     schema_graph: list[dict] | None = None,
 ) -> str:
     og_img = (
@@ -96,7 +102,7 @@ def build_head(
         if lang == "es"
         else "https://padelgree.com/assets/og/padelgree-en.png"
     )
-    og_locale = {"es": "es_ES", "en": "en_US", "fr": "fr_FR", "it": "it_IT"}.get(lang, "en_US")
+    og_locale = {"es": "es_ES", "en": "en_US", "fr": "fr_FR", "it": "it_IT", "de": "de_DE"}.get(lang, "en_US")
 
     hreflang_tags = []
     if hreflang_es:
@@ -107,6 +113,8 @@ def build_head(
         hreflang_tags.append(f'  <link rel="alternate" hreflang="fr" href="{hreflang_fr}">')
     if hreflang_it:
         hreflang_tags.append(f'  <link rel="alternate" hreflang="it" href="{hreflang_it}">')
+    if hreflang_de:
+        hreflang_tags.append(f'  <link rel="alternate" hreflang="de" href="{hreflang_de}">')
     xdef = hreflang_es or hreflang_en or canonical
     hreflang_tags.append(f'  <link rel="alternate" hreflang="x-default" href="{xdef}">')
     hreflang_block = "\n".join(hreflang_tags)
@@ -182,6 +190,12 @@ def build_header(lang: str, alt_url: str | None = None, alternates: dict[str, st
         val_href = "/it/calcolatore-valutazione-club-padel/"
         val_label = "Valutazione"
         cta_label = "Contattare"
+    elif lang == "de":
+        home = "/de/"
+        blog_href = "/de/blog/"
+        val_href = "/de/padel-club-bewertungsrechner/"
+        val_label = "Bewertung"
+        cta_label = "Kontakt"
     else:
         home = "/"
         blog_href = "/blog/"
@@ -196,15 +210,15 @@ def build_header(lang: str, alt_url: str | None = None, alternates: dict[str, st
 
     return f"""<body class="bg-white text-slate-900 font-sans font-medium antialiased selection:bg-slate-900 selection:text-white min-h-screen flex flex-col justify-between">
   <header class="fixed top-0 left-0 w-full z-50 bg-white/95 backdrop-blur-md border-b border-slate-200">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-3">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2">
       <a href="{home}" class="flex items-center">
-        <span class="font-heading font-black text-xl sm:text-2xl tracking-wider text-slate-950">PADELGREE</span>
+        <span class="font-heading font-black text-lg sm:text-2xl tracking-wider text-slate-950">PADELGREE</span>
       </a>
-      <div class="flex items-center gap-2 sm:gap-4">
+      <div class="flex items-center gap-1.5 sm:gap-4">
         <a href="{blog_href}" class="hidden sm:inline-block text-xs font-heading font-bold text-slate-700 hover:text-slate-950 tracking-wider uppercase transition">Blog</a>
         <a href="{val_href}" class="hidden md:inline-block text-xs font-heading font-bold text-slate-700 hover:text-slate-950 tracking-wider uppercase transition">{val_label}</a>
         {lang_nav}
-        <a href="https://wa.me/34680317486" target="_blank" rel="noopener" class="px-3 sm:px-3.5 py-1.5 rounded-full bg-slate-950 hover:bg-slate-800 text-white font-heading font-bold text-xs uppercase tracking-wider transition">{cta_label}</a>
+        <a href="https://wa.me/34680317486" target="_blank" rel="noopener" class="px-2.5 sm:px-3.5 py-1.5 rounded-full bg-slate-950 hover:bg-slate-800 text-white font-heading font-bold text-[11px] sm:text-xs uppercase tracking-wider transition">{cta_label}</a>
       </div>
     </div>
   </header>
@@ -223,7 +237,8 @@ def build_footer(lang: str) -> str:
             '<a href="/en/blog/" class="hover:text-slate-950 transition">Blog</a><span>·</span>'
             '<a href="/" class="hover:text-slate-950 transition">ES</a><span>·</span>'
             '<a href="/fr/" class="hover:text-slate-950 transition">FR</a><span>·</span>'
-            '<a href="/it/" class="hover:text-slate-950 transition">IT</a>'
+            '<a href="/it/" class="hover:text-slate-950 transition">IT</a><span>·</span>'
+            '<a href="/de/" class="hover:text-slate-950 transition">DE</a>'
         )
     elif lang == "fr":
         links = (
@@ -236,7 +251,8 @@ def build_footer(lang: str) -> str:
             '<a href="/fr/blog/" class="hover:text-slate-950 transition">Blog</a><span>·</span>'
             '<a href="/" class="hover:text-slate-950 transition">ES</a><span>·</span>'
             '<a href="/en/" class="hover:text-slate-950 transition">EN</a><span>·</span>'
-            '<a href="/it/" class="hover:text-slate-950 transition">IT</a>'
+            '<a href="/it/" class="hover:text-slate-950 transition">IT</a><span>·</span>'
+            '<a href="/de/" class="hover:text-slate-950 transition">DE</a>'
         )
     elif lang == "it":
         links = (
@@ -249,7 +265,22 @@ def build_footer(lang: str) -> str:
             '<a href="/it/blog/" class="hover:text-slate-950 transition">Blog</a><span>·</span>'
             '<a href="/" class="hover:text-slate-950 transition">ES</a><span>·</span>'
             '<a href="/en/" class="hover:text-slate-950 transition">EN</a><span>·</span>'
-            '<a href="/fr/" class="hover:text-slate-950 transition">FR</a>'
+            '<a href="/fr/" class="hover:text-slate-950 transition">FR</a><span>·</span>'
+            '<a href="/de/" class="hover:text-slate-950 transition">DE</a>'
+        )
+    elif lang == "de":
+        links = (
+            '<a href="/de/" class="hover:text-slate-950 transition">Start</a><span>·</span>'
+            '<a href="/de/padel-club-verkaufen/" class="hover:text-slate-950 transition">Club verkaufen</a><span>·</span>'
+            '<a href="/de/padel-club-kaufen/" class="hover:text-slate-950 transition">Club kaufen</a><span>·</span>'
+            '<a href="/de/padel-hallen/" class="hover:text-slate-950 transition">Hallen</a><span>·</span>'
+            '<a href="/de/padel-club-bewertungsrechner/" class="hover:text-slate-950 transition font-bold text-slate-800">Bewertungsrechner</a><span>·</span>'
+            '<a href="/de/padel-franchises/" class="hover:text-slate-950 transition">Franchises</a><span>·</span>'
+            '<a href="/de/blog/" class="hover:text-slate-950 transition">Blog</a><span>·</span>'
+            '<a href="/" class="hover:text-slate-950 transition">ES</a><span>·</span>'
+            '<a href="/en/" class="hover:text-slate-950 transition">EN</a><span>·</span>'
+            '<a href="/fr/" class="hover:text-slate-950 transition">FR</a><span>·</span>'
+            '<a href="/it/" class="hover:text-slate-950 transition">IT</a>'
         )
     else:
         links = (
@@ -262,7 +293,8 @@ def build_footer(lang: str) -> str:
             '<a href="/blog/" class="hover:text-slate-950 transition">Blog</a><span>·</span>'
             '<a href="/en/" class="hover:text-slate-950 transition">EN</a><span>·</span>'
             '<a href="/fr/" class="hover:text-slate-950 transition">FR</a><span>·</span>'
-            '<a href="/it/" class="hover:text-slate-950 transition">IT</a>'
+            '<a href="/it/" class="hover:text-slate-950 transition">IT</a><span>·</span>'
+            '<a href="/de/" class="hover:text-slate-950 transition">DE</a>'
         )
 
     return f"""  <footer class="w-full border-t border-slate-200 bg-white py-8 mt-12">
@@ -286,6 +318,7 @@ def cta_box(lang: str, heading: str, body: str, wa_prefill: str) -> str:
         "en": "Talk to Javier on WhatsApp",
         "fr": "Parler à Javier sur WhatsApp",
         "it": "Parla con Javier su WhatsApp",
+        "de": "Mit Javier auf WhatsApp sprechen",
     }.get(lang, "Hablar con Javier por WhatsApp")
     return f"""    <div class="mt-12 bg-slate-50 border border-slate-300 rounded-2xl p-6 sm:p-8">
       <h3 class="font-heading font-black text-lg sm:text-xl text-slate-950 mb-2">{escape(heading)}</h3>

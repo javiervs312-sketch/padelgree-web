@@ -1,11 +1,12 @@
 # Padelgree | The Confidential B2B Network for Padel Deals
 
-> **Padelgree** (<https://padelgree.com> · EN: <https://padelgree.com/en/> · FR: <https://padelgree.com/fr/> · IT: <https://padelgree.com/it/>) is the confidential B2B network for padel deals. It orchestrates private, off-market introductions between padel club chains, independent club owners, commercial landlords, and institutional/private investors across Europe, the UK, and the USA. Zero public listings.
+> **Padelgree** (<https://padelgree.com> · EN: <https://padelgree.com/en/> · FR: <https://padelgree.com/fr/> · IT: <https://padelgree.com/it/> · DE: <https://padelgree.com/de/>) is the confidential B2B network for padel deals. It orchestrates private, off-market introductions between padel club chains, independent club owners, commercial landlords, and institutional/private investors across Europe, the UK, and the USA. Zero public listings.
 
 - **Spanish Home**: <https://padelgree.com/>
 - **English Home**: <https://padelgree.com/en/>
 - **French Home**: <https://padelgree.com/fr/>
 - **Italian Home**: <https://padelgree.com/it/>
+- **German Home**: <https://padelgree.com/de/>
 - **Founder & Director**: Javier Villoria
 - **Email**: <javier@padelgree.com>
 - **Direct WhatsApp**: +34 680 31 74 86
@@ -13,19 +14,19 @@
 
 ---
 
-## Core Services & Interactive Calculators (ES · EN · FR · IT)
-- [Vender Club de Pádel Off-Market (ES)](https://padelgree.com/vender-club-padel/) | [Sell Padel Club Off-Market (EN)](https://padelgree.com/en/sell-padel-club/) | [Vendre Club (FR)](https://padelgree.com/fr/vendre-club-padel/) | [Vendere Club (IT)](https://padelgree.com/it/vendere-club-padel/)
-- [Comprar Club de Pádel (ES)](https://padelgree.com/comprar-club-padel/) | [Buy Padel Club (EN)](https://padelgree.com/en/buy-padel-club/) | [Acheter Club (FR)](https://padelgree.com/fr/acheter-club-padel/) | [Comprare Club (IT)](https://padelgree.com/it/comprare-club-padel/)
-- [Naves para Pádel (ES)](https://padelgree.com/naves-para-padel/) | [Padel Warehouses (EN)](https://padelgree.com/en/padel-warehouses/) | [Bâtiments Padel (FR)](https://padelgree.com/fr/entrepots-padel/) | [Capannoni Padel (IT)](https://padelgree.com/it/capannoni-padel/)
-- [Invertir en Pádel (ES)](https://padelgree.com/invertir-en-padel/) | [Invest in Padel (EN)](https://padelgree.com/en/invest-in-padel/) | [Investir Padel (FR)](https://padelgree.com/fr/investir-dans-le-padel/) | [Investire Padel (IT)](https://padelgree.com/it/investire-nel-padel/)
-- [Calculadora Valoración Club EBITDA (ES)](https://padelgree.com/calculadora-valoracion-club-padel/) | [Valuation Calculator (EN)](https://padelgree.com/en/padel-club-valuation-calculator/) | [Calculateur (FR)](https://padelgree.com/fr/calculateur-valorisation-club-padel/) | [Calcolatore (IT)](https://padelgree.com/it/calcolatore-valutazione-club-padel/)
-- [Calculadora Pistas por Nave (ES)](https://padelgree.com/calculadora-pistas-nave/) | [Court Calculator (EN)](https://padelgree.com/en/padel-warehouse-court-calculator/) | [Calculateur Terrains (FR)](https://padelgree.com/fr/calculateur-terrains-entrepot/) | [Calcolatore Campi (IT)](https://padelgree.com/it/calcolatore-campi-capannone/)
+## Core Services & Interactive Calculators (ES · EN · FR · IT · DE)
+- [Vender Club de Pádel Off-Market (ES)](https://padelgree.com/vender-club-padel/) | [Sell Padel Club Off-Market (EN)](https://padelgree.com/en/sell-padel-club/) | [Vendre Club (FR)](https://padelgree.com/fr/vendre-club-padel/) | [Vendere Club (IT)](https://padelgree.com/it/vendere-club-padel/) | [Club verkaufen (DE)](https://padelgree.com/de/padel-club-verkaufen/)
+- [Comprar Club de Pádel (ES)](https://padelgree.com/comprar-club-padel/) | [Buy Padel Club (EN)](https://padelgree.com/en/buy-padel-club/) | [Acheter Club (FR)](https://padelgree.com/fr/acheter-club-padel/) | [Comprare Club (IT)](https://padelgree.com/it/comprare-club-padel/) | [Club kaufen (DE)](https://padelgree.com/de/padel-club-kaufen/)
+- [Naves para Pádel (ES)](https://padelgree.com/naves-para-padel/) | [Padel Warehouses (EN)](https://padelgree.com/en/padel-warehouses/) | [Bâtiments Padel (FR)](https://padelgree.com/fr/entrepots-padel/) | [Capannoni Padel (IT)](https://padelgree.com/it/capannoni-padel/) | [Padel-Hallen (DE)](https://padelgree.com/de/padel-hallen/)
+- [Invertir en Pádel (ES)](https://padelgree.com/invertir-en-padel/) | [Invest in Padel (EN)](https://padelgree.com/en/invest-in-padel/) | [Investir Padel (FR)](https://padelgree.com/fr/investir-dans-le-padel/) | [Investire Padel (IT)](https://padelgree.com/it/investire-nel-padel/) | [In Padel investieren (DE)](https://padelgree.com/de/in-padel-investieren/)
+- [Calculadora Valoración Club EBITDA (ES)](https://padelgree.com/calculadora-valoracion-club-padel/) | [Valuation Calculator (EN)](https://padelgree.com/en/padel-club-valuation-calculator/) | [Calculateur (FR)](https://padelgree.com/fr/calculateur-valorisation-club-padel/) | [Calcolatore (IT)](https://padelgree.com/it/calcolatore-valutazione-club-padel/) | [Bewertungsrechner (DE)](https://padelgree.com/de/padel-club-bewertungsrechner/)
+- [Calculadora Pistas por Nave (ES)](https://padelgree.com/calculadora-pistas-nave/) | [Court Calculator (EN)](https://padelgree.com/en/padel-warehouse-court-calculator/) | [Calculateur Terrains (FR)](https://padelgree.com/fr/calculateur-terrains-entrepot/) | [Calcolatore Campi (IT)](https://padelgree.com/it/calcolatore-campi-capannone/) | [Hallen-Rechner (DE)](https://padelgree.com/de/padel-hallen-plaetze-rechner/)
 
 ---
 
-## Padel Franchise & Club Network Directory (ES · EN · FR · IT)
-- [Franquicias y Cadenas de Pádel (ES)](https://padelgree.com/franquicias-padel/) | [Padel Franchises (EN)](https://padelgree.com/en/padel-franchises/) | [Franchises de Padel (FR)](https://padelgree.com/fr/franchises-padel/) | [Franchising Padel (IT)](https://padelgree.com/it/franchising-padel/)
-- 165 operators in 26 countries, one page each: headquarters, clubs, courts, booking software, expansion model, fees and average investment. URL pattern: `/franquicias-padel/{id}/` (ES), `/en/padel-franchises/{id}/`, `/fr/franchises-padel/{id}/`, `/it/franchising-padel/{id}/`.
+## Padel Franchise & Club Network Directory (ES · EN · FR · IT · DE)
+- [Franquicias y Cadenas de Pádel (ES)](https://padelgree.com/franquicias-padel/) | [Padel Franchises (EN)](https://padelgree.com/en/padel-franchises/) | [Franchises de Padel (FR)](https://padelgree.com/fr/franchises-padel/) | [Franchising Padel (IT)](https://padelgree.com/it/franchising-padel/) | [Padel-Franchises (DE)](https://padelgree.com/de/padel-franchises/)
+- 165 operators in 26 countries, one page each: headquarters, clubs, courts, booking software, expansion model, fees and average investment. URL pattern: `/franquicias-padel/{id}/` (ES), `/en/padel-franchises/{id}/`, `/fr/franchises-padel/{id}/`, `/it/franchising-padel/{id}/`, `/de/padel-franchises/{id}/`.
 - Moved from coolpadelstudios.com/franquicias-padel/ on 2026-12-01.
 
 ---

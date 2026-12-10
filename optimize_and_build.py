@@ -226,7 +226,7 @@ def upgrade_es_articles():
             alts = ROUTES_4[rkey]
             txt = ensure_hreflangs(txt, alts)
         else:
-            alts = {"es": f"/blog/{slug}/", "en": "/en/blog/", "fr": "/fr/blog/", "it": "/it/blog/"}
+            alts = {"es": f"/blog/{slug}/", "en": "/en/blog/", "fr": "/fr/blog/", "it": "/it/blog/", "de": "/de/blog/"}
 
         txt = swap_to_static_css_and_og(txt, is_en=False, extra_hreflang=extra_href)
 
@@ -302,14 +302,15 @@ def upgrade_es_blog_hub():
       <a href="/en/blog/" class="px-3.5 py-2 rounded-full border border-slate-200 hover:border-slate-950 text-slate-700 text-xs font-bold transition">English Blog</a>
       <a href="/fr/blog/" class="px-3.5 py-2 rounded-full border border-slate-200 hover:border-slate-950 text-slate-700 text-xs font-bold transition">Blog FR</a>
       <a href="/it/blog/" class="px-3.5 py-2 rounded-full border border-slate-200 hover:border-slate-950 text-slate-700 text-xs font-bold transition">Blog IT</a>
+      <a href="/de/blog/" class="px-3.5 py-2 rounded-full border border-slate-200 hover:border-slate-950 text-slate-700 text-xs font-bold transition">Blog DE</a>
     </div>
 
 """
         txt = txt.replace("    <!-- LISTADO DE 16 ARTÍCULOS EN GRID -->", pills_bar + "    <!-- LISTADO DE 16 ARTÍCULOS EN GRID -->", 1)
-    elif "/fr/blog/" not in txt:
+    elif "/de/blog/" not in txt:
         txt = txt.replace(
-            '<a href="/en/blog/" class="px-3.5 py-2 rounded-full border border-slate-200 hover:border-slate-950 text-slate-700 text-xs font-bold transition">English Blog</a>',
-            '<a href="/en/blog/" class="px-3.5 py-2 rounded-full border border-slate-200 hover:border-slate-950 text-slate-700 text-xs font-bold transition">English Blog</a>\n      <a href="/fr/blog/" class="px-3.5 py-2 rounded-full border border-slate-200 hover:border-slate-950 text-slate-700 text-xs font-bold transition">Blog FR</a>\n      <a href="/it/blog/" class="px-3.5 py-2 rounded-full border border-slate-200 hover:border-slate-950 text-slate-700 text-xs font-bold transition">Blog IT</a>',
+            '<a href="/it/blog/" class="px-3.5 py-2 rounded-full border border-slate-200 hover:border-slate-950 text-slate-700 text-xs font-bold transition">Blog IT</a>',
+            '<a href="/it/blog/" class="px-3.5 py-2 rounded-full border border-slate-200 hover:border-slate-950 text-slate-700 text-xs font-bold transition">Blog IT</a>\n      <a href="/de/blog/" class="px-3.5 py-2 rounded-full border border-slate-200 hover:border-slate-950 text-slate-700 text-xs font-bold transition">Blog DE</a>',
             1,
         )
     hub_path.write_text(txt, encoding="utf-8")
@@ -446,9 +447,9 @@ def build_pure_sitemap():
             path_to_alts[p] = fmap
 
     high_prio_paths = {
-        "/en/", "/fr/", "/it/",
-        "/blog/", "/en/blog/", "/fr/blog/", "/it/blog/",
-        "/franquicias-padel/", "/en/padel-franchises/", "/fr/franchises-padel/", "/it/franchising-padel/",
+        "/en/", "/fr/", "/it/", "/de/",
+        "/blog/", "/en/blog/", "/fr/blog/", "/it/blog/", "/de/blog/",
+        "/franquicias-padel/", "/en/padel-franchises/", "/fr/franchises-padel/", "/it/franchising-padel/", "/de/padel-franchises/",
     }
 
     urls = []
@@ -464,7 +465,7 @@ def build_pure_sitemap():
             loc = "https://padelgree.com" + path_part
             prio = (
                 "0.9"
-                if path_part in high_prio_paths or "calculadora" in path_part or "calculator" in path_part or "calculateur" in path_part or "calcolatore" in path_part
+                if path_part in high_prio_paths or "calculadora" in path_part or "calculator" in path_part or "calculateur" in path_part or "calcolatore" in path_part or "rechner" in path_part
                 else "0.8"
             )
             freq = "weekly" if path_part in high_prio_paths else "monthly"
