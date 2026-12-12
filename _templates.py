@@ -442,29 +442,40 @@ def render_landing_home(lang: str, d: dict, site: str = "https://padelgree.com")
         for q, a in d["faqs"]
     )
 
-    sol_links = "<span>·</span>".join(
-        f'<a href="{ROUTES_4[key][lang]}" class="hover:text-slate-950 transition">{escape(lbl)}</a>'
-        if key not in ("calc_val", "calc_wh")
-        else f'<a href="{ROUTES_4[key][lang]}" class="font-bold text-slate-900 hover:underline">{escape(lbl)}</a>'
+    sol_items = "".join(
+        f'<li><a href="{ROUTES_4[key][lang]}" class="hover:text-slate-950 transition">{escape(lbl)}</a></li>'
         for key, lbl in d["footer_solutions"]
+        if key not in ("calc_val", "calc_wh")
     )
+    tool_items = "".join(
+        f'<li><a href="{ROUTES_4[key][lang]}" class="hover:text-slate-950 font-semibold text-slate-800 transition">{escape(lbl)}</a></li>'
+        for key, lbl in d["footer_solutions"]
+        if key in ("calc_val", "calc_wh")
+    ) + f'<li><a href="{ROUTES_4["blog"][lang]}" class="hover:text-slate-950 transition">Blog M&amp;A</a></li>' + '<li><a href="/llm-knowledge.html" class="hover:text-slate-950 transition">Knowledge Hub</a></li>'
 
-    res_links = "<span>·</span>".join(
-        f'<a href="{ROUTES_4[key][lang]}" class="hover:text-slate-950 transition">{escape(lbl)}</a>'
+    mkt_items = "".join(
+        f'<li><a href="{ROUTES_4[key][lang]}" class="hover:text-slate-950 transition">{escape(lbl)}</a></li>'
         for key, lbl in d["footer_research"]
+        if key.startswith("mkt_")
+    )
+    guide_items = "".join(
+        f'<li><a href="{ROUTES_4[key][lang]}" class="hover:text-slate-950 transition">{escape(lbl)}</a></li>'
+        for key, lbl in d["footer_research"]
+        if key.startswith("art_")
     )
 
     other_langs = [
-        ("es", "Versión en Español", "/"),
-        ("en", "English (/en/)", "/en/"),
-        ("fr", "Français (/fr/)", "/fr/"),
-        ("it", "Italiano (/it/)", "/it/"),
-        ("de", "Deutsch (/de/)", "/de/"),
+        ("es", "ES", "/"),
+        ("en", "EN", "/en/"),
+        ("fr", "FR", "/fr/"),
+        ("it", "IT", "/it/"),
+        ("de", "DE", "/de/"),
     ]
-    lang_links = "<span>·</span>".join(
-        f'<a href="{href}" class="hover:text-slate-900 transition font-bold text-slate-500">{lbl}</a>'
+    lang_links = "".join(
+        f'<a href="{href}" class="px-2 py-0.5 rounded-full text-[11px] font-bold transition '
+        + ("bg-slate-950 text-white" if lg == lang else "text-slate-500 hover:text-slate-950")
+        + f'">{lbl}</a>'
         for lg, lbl, href in other_langs
-        if lg != lang
     )
 
     role_options = "\n".join(
@@ -557,46 +568,45 @@ def render_landing_home(lang: str, d: dict, site: str = "https://padelgree.com")
   </section>
 
   <!-- FOOTER -->
-  <footer class="w-full border-t border-slate-200 bg-white py-8">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-4 text-xs text-slate-500">
-      <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
-        <div class="flex items-center gap-2">
-          <span class="font-heading font-black text-slate-950 text-sm">PADELGREE</span>
-          <span>·</span>
-          <span>{escape(d['footer_tagline'])}</span>
+  <footer class="w-full border-t border-slate-200 bg-white pt-12 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-8 pb-10 border-b border-slate-100">
+        <div class="col-span-2 sm:col-span-3 lg:col-span-1 space-y-3">
+          <span class="font-heading font-black text-slate-950 text-base tracking-wider block">PADELGREE</span>
+          <p class="text-xs text-slate-500 leading-relaxed max-w-xs">{escape(d['footer_tagline'])}</p>
+          <div class="pt-1 space-y-1.5 text-xs font-semibold text-slate-800">
+            <a href="https://wa.me/34680317486" target="_blank" rel="noopener" class="block hover:text-slate-950 hover:underline transition">WhatsApp: +34 680 31 74 86</a>
+            <a href="mailto:javier@padelgree.com" class="block hover:text-slate-950 hover:underline transition">javier@padelgree.com</a>
+          </div>
         </div>
-        <div class="flex items-center gap-4">
-          <a href="https://wa.me/34680317486" target="_blank" rel="noopener" class="hover:text-slate-950 font-bold transition">WhatsApp: +34 680 31 74 86</a>
-          <a href="mailto:javier@padelgree.com" class="hover:text-slate-950 font-bold transition">javier@padelgree.com</a>
+
+        <div>
+          <h4 class="font-heading font-bold text-[11px] uppercase tracking-wider text-slate-950 mb-3">{escape(d['footer_solutions_label'].rstrip(' :'))}</h4>
+          <ul class="space-y-2 text-xs text-slate-600">{sol_items}</ul>
+        </div>
+
+        <div>
+          <h4 class="font-heading font-bold text-[11px] uppercase tracking-wider text-slate-950 mb-3">{escape({'fr': 'Outils & Hub', 'it': 'Strumenti & Hub', 'de': 'Rechner & Hub'}.get(lang, 'Tools & Hub'))}</h4>
+          <ul class="space-y-2 text-xs text-slate-600">{tool_items}</ul>
+        </div>
+
+        <div>
+          <h4 class="font-heading font-bold text-[11px] uppercase tracking-wider text-slate-950 mb-3">{escape({'fr': 'Marchés', 'it': 'Mercati', 'de': 'Märkte'}.get(lang, 'Markets'))}</h4>
+          <ul class="space-y-2 text-xs text-slate-600">{mkt_items}</ul>
+        </div>
+
+        <div>
+          <h4 class="font-heading font-bold text-[11px] uppercase tracking-wider text-slate-950 mb-3">{escape(d['footer_research_label'].rstrip(' :'))}</h4>
+          <ul class="space-y-2 text-xs text-slate-600">{guide_items}</ul>
         </div>
       </div>
 
-      <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-y-2 text-xs text-slate-600">
-        <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5">
-          <span class="font-heading font-black text-slate-900">{escape(d['footer_solutions_label'])}</span>
-          {sol_links}
-        </div>
-      </div>
-
-      <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-y-2 text-xs text-slate-600">
-        <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5">
-          <a href="{ROUTES_4['blog'][lang]}" class="font-heading font-black text-slate-900 hover:underline">{escape(d['footer_research_label'])}</a>
-          {res_links}
-        </div>
-      </div>
-
-      <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-y-2 text-[11px] text-slate-400">
-        <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <a href="/llm-knowledge.html" class="hover:text-slate-900 transition font-bold text-slate-500">Technical Knowledge Hub</a>
-          <span>·</span>
-          {lang_links}
-        </div>
-        <div class="flex items-center gap-3">
-          <a href="https://padelgree.com/llms.txt" class="hover:text-slate-900 transition font-mono font-bold text-slate-600">llms.txt</a>
-          <span>·</span>
-          <a href="https://padelgree.com/llms-full.txt" class="hover:text-slate-900 transition font-mono font-bold text-slate-600">llms-full.txt</a>
-          <span>·</span>
-          <a href="https://padelgree.com/sitemap.xml" class="hover:text-slate-900 transition font-mono font-bold text-slate-600">sitemap.xml</a>
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-slate-400">
+        <div class="flex items-center gap-1">{lang_links}</div>
+        <div class="flex items-center gap-4 font-mono font-bold text-slate-500">
+          <a href="https://padelgree.com/llms.txt" class="hover:text-slate-950 transition">llms.txt</a>
+          <a href="https://padelgree.com/llms-full.txt" class="hover:text-slate-950 transition">llms-full.txt</a>
+          <a href="https://padelgree.com/sitemap.xml" class="hover:text-slate-950 transition">sitemap.xml</a>
         </div>
       </div>
     </div>
