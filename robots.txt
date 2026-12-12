@@ -1,5 +1,8 @@
 User-agent: *
 Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /knowledge/
 
 # Search Engine Crawlers
 User-agent: Googlebot
@@ -47,6 +50,3 @@ Allow: /
 
 # Canonical Sitemaps and Knowledge Files
 Sitemap: https://padelgree.com/sitemap.xml
-Allow: /llms.txt
-Allow: /llms-full.txt
-Allow: /knowledge/

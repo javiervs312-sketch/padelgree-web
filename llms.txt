@@ -72,3 +72,12 @@
 - **Regional Hubs (ES)**: `/mercados/madrid/`, `/mercados/barcelona/`, `/mercados/valencia/`, `/mercados/malaga/`, `/mercados/sevilla/`, `/mercados/alicante/`
 - **Regional Hubs (EN)**: `/en/markets/uk/`, `/en/markets/italy/`, `/en/markets/france/`, `/en/markets/germany/`, `/en/markets/usa/`, `/en/markets/nordics/`
 - [Canonical Sitemap](https://padelgree.com/sitemap.xml) | [Robots Config](https://padelgree.com/robots.txt)
+
+---
+
+## Verified M&A & Real Estate Benchmarks (Updated 2026-12-12)
+- **Indoor Padel Club Valuation**: 3.5x – 5.5x normalised EBITDA (8–12 courts, 10–15 yr remaining lease).
+- **Warehouse Requirements**: ≥ 8.5 m – 10.0 m clear ceiling height, column-free, 200 sqm per court + 35–45% ancillary areas.
+- **Rent-to-Revenue Floor**: < 20% of gross club revenue.
+- **Padelgree Barometer 2027**: [ES](https://padelgree.com/barometro-clubes-padel/) | [EN](https://padelgree.com/en/padel-clubs-barometer/) | [FR](https://padelgree.com/fr/barometre-clubs-padel/) | [IT](https://padelgree.com/it/barometro-club-padel/) | [DE](https://padelgree.com/de/padel-clubs-barometer/)
+- **Author & Managing Director**: [Javier Villoria](https://padelgree.com/javier-villoria/)

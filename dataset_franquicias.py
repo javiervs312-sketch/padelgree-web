@@ -2599,50 +2599,6 @@ FRANQUICIAS = [
         "diferencial": "La tarjeta Pacha Forest Hill con acceso ilimitado a pádel, tenis, gimnasio y parques acuáticos en París."
     },
     {
-        "id": "padelshot-france",
-        "nombre": "PadelShot",
-        "pais": "Francia",
-        "pais_codigo": "FR",
-        "region_filtro": "FR",
-        "bandera": "🇫🇷",
-        "ciudad_sede": "Caen / Metz / Saint-Étienne / Lyon",
-        "coords": [
-            49.1828,
-            -0.3707
-        ],
-        "modelo": "Cadena Multiclub",
-        "modelo_badge": "bg-sky-100 text-sky-800 border-sky-200",
-        "tipo_categoria": "cadena",
-        "escala": "media",
-        "num_clubs": "4 macrocomplejos indoor",
-        "num_pistas": "30+ pistas cubiertas",
-        "software": "Playtomic",
-        "fundadores": "Jérôme Doligé (PadelShot Group)",
-        "web": "https://padelshot.fr",
-        "tagline": "Macrocomplejos cubiertos con restaurante 'The Shot', billar y pistas de 10 metros de altura en Francia.",
-        "resumen": "PadelShot es una de las redes indoor más dinámicas de Francia, con clubes de gran volumen en Caen (Normandía), Metz Woippy (10 pistas en el Grand Est), Saint-Étienne junto al estadio Geoffroy-Guichard (8 pistas) y Lyon Craponne.",
-        "sedes_principales": [
-            "PadelShot Caen (Mondeville - 8 pistas dobles e individuales)",
-            "PadelShot Metz (Woippy, Parc des Varimonts - 10 pistas)",
-            "PadelShot Saint-Étienne (8 pistas cubiertas)",
-            "PadelShot Lyon Craponne"
-        ],
-        "tecnologia_pistas": {
-            "pistas": "Pistas panorámicas con altura libre de 10 metros y moqueta texturizada azul",
-            "software": "Playtomic",
-            "domotica": "Acceso QR, pantallas digitales de marcadores y taquillas electrónicas",
-            "grabacion": "Cámaras en pista para torneos oficiales FFT P25/P100/P250",
-            "restauracion": "Concepto 'The Shot': lounge bar con pizzas artesanales, cervezas locales, billar y ping-pong"
-        },
-        "modelo_expansion": {
-            "tipo_contrato": "Centros propios e inversión en parques de ocio comercial",
-            "perfil_club": "Naves comerciales de más de 2.500 m² con parking abundante",
-            "canon_royalties": "Operación directa",
-            "inversion_media": "750.000€ a 1.400.000€ por club"
-        },
-        "diferencial": "Fusión de pádel de alta competición con espacios 'After-Work' de ocio y restauración de calidad superior."
-    },
-    {
         "id": "spector-padel-house",
         "nombre": "Spector Padel House (SPH)",
         "pais": "Italia",
