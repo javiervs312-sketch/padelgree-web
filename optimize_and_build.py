@@ -26,6 +26,11 @@ ES_BLOG_TO_KEY = {
     "requisitos-tecnicos-naves-industriales-padel": "art_wh",
     "unit-economics-inversion-club-padel-8-pistas": "art_unit",
     "due-diligence-compra-club-padel-checklist": "art_dd",
+    "contrato-alquiler-nave-industrial-club-padel": "art_lease",
+    "inversion-pistas-padel-retorno-roi-payback": "art_roi",
+    "club-llave-en-mano-vs-comprar-club-en-marcha": "art_build",
+    "sale-and-leaseback-clubes-padel-nave-propiedad": "art_slb",
+    "preparar-club-padel-para-vender-subir-ebitda": "art_prep",
 }
 ES_EN_PAIRED_BLOGS = {k: ROUTES_4[v]["en"].split("/")[-2] for k, v in ES_BLOG_TO_KEY.items()}
 
