@@ -67,11 +67,66 @@
     },
     {
       "@type": "FinancialService",
+      "@id": "https://padelgree.com/#organization",
       "name": "Padelgree",
+      "alternateName": "Padelgree B2B Network",
       "url": "https://padelgree.com/fr/",
+      "logo": "https://padelgree.com/favicon.svg",
+      "priceRange": "Success Fee",
+      "currenciesAccepted": "EUR, GBP, USD",
       "email": "javier@padelgree.com",
       "telephone": "+34680317486",
       "description": "Réseau B2B confidentiel pour les opérations de padel : cession et acquisition de clubs, baux commerciaux pour bâtiments et capital en Europe."
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://padelgree.com/fr/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Pourquoi opérer de manière confidentielle et off-market ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Publier la mise en vente d'un club de padel provoque la fuite des adhérents vers les concurrents, l'inquiétude des coachs et des offres opportunistes au rabais. Chez Padelgree, les actifs sont présentés uniquement via teaser aveugle à des acheteurs qualifiés sous NDA."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quelles sont les caractéristiques techniques requises pour un bâtiment padel ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Une hauteur libre minimale de 8,5 m à 11 m, une trame sans poteaux adaptée (11x21 m par terrain), 1 800 à 4 500+ m², une dalle béton armé et un zonage compatible sport/commercial."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Comment est valorisé un club de padel en exploitation ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "En Europe occidentale, le benchmark M&A se situe généralement entre 3,5x et 5,5x l'EBITDA normalisé, selon les années de bail restantes (idéalement 8 à 15+ ans), le taux d'occupation et l'état des terrains."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Comment contacter Javier Villoria ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Directement sur WhatsApp au +34 680 31 74 86 ou par email à javier@padelgree.com. Chaque dossier est étudié personnellement en toute confidentialité, avec honoraires uniquement au succès."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://padelgree.com/fr/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Padelgree FR",
+          "item": "https://padelgree.com/fr/"
+        }
+      ]
     }
   ]
 }
@@ -82,80 +137,357 @@
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/padelgree.min.css">
 </head>
+
 <body class="bg-white text-slate-900 font-sans font-medium antialiased selection:bg-slate-900 selection:text-white min-h-screen flex flex-col justify-between">
+
+  <!-- COMPACT STICKY HEADER -->
   <header class="fixed top-0 left-0 w-full z-50 bg-white/95 backdrop-blur-md border-b border-slate-200">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between">
       <a href="/fr/" class="flex items-center">
-        <span class="font-heading font-black text-lg sm:text-2xl tracking-wider text-slate-950">PADELGREE</span>
+        <span class="font-heading font-black text-xl sm:text-2xl tracking-wider text-slate-950">PADELGREE</span>
       </a>
+
       <div class="flex items-center gap-1.5 sm:gap-4">
         <a href="/fr/blog/" class="hidden sm:inline-block text-xs font-heading font-bold text-slate-700 hover:text-slate-950 tracking-wider uppercase transition">Blog</a>
+        <a href="/fr/franchises-padel/" class="hidden sm:inline-block text-xs font-heading font-bold text-slate-700 hover:text-slate-950 tracking-wider uppercase transition">Franchises</a>
         <a href="/fr/calculateur-valorisation-club-padel/" class="hidden md:inline-block text-xs font-heading font-bold text-slate-700 hover:text-slate-950 tracking-wider uppercase transition">Valorisation</a>
         <nav class="flex items-center gap-0.5 rounded-full border border-slate-300 p-0.5" aria-label="Language"><a href="/" hreflang="es" class="px-1.5 sm:px-2 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-[11px] font-bold transition text-slate-600 hover:text-slate-950">ES</a><a href="/en/" hreflang="en" class="px-1.5 sm:px-2 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-[11px] font-bold transition text-slate-600 hover:text-slate-950">EN</a><a href="/fr/" hreflang="fr" class="px-1.5 sm:px-2 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-[11px] font-bold transition bg-slate-950 text-white">FR</a><a href="/it/" hreflang="it" class="px-1.5 sm:px-2 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-[11px] font-bold transition text-slate-600 hover:text-slate-950">IT</a><a href="/de/" hreflang="de" class="px-1.5 sm:px-2 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-[11px] font-bold transition text-slate-600 hover:text-slate-950">DE</a></nav>
-        <a href="https://wa.me/34680317486" target="_blank" rel="noopener" class="px-2.5 sm:px-3.5 py-1.5 rounded-full bg-slate-950 hover:bg-slate-800 text-white font-heading font-bold text-[11px] sm:text-xs uppercase tracking-wider transition">Contacter</a>
+        <button onclick="openModal('general')" class="px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-full bg-slate-950 hover:bg-slate-800 text-white font-heading font-bold text-[11px] sm:text-xs uppercase tracking-wider transition cursor-pointer">
+          Contacter
+        </button>
       </div>
     </div>
   </header>
+
   <div class="h-14 sm:h-16 w-full" aria-hidden="true"></div>
-  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-16 flex-1 space-y-14">
-    <section class="max-w-3xl">
-      <span class="text-xs font-mono font-bold tracking-widest text-slate-400 uppercase block mb-3">RÉSEAU B2B CONFIDENTIEL · EUROPE &amp; MONDE</span>
-      <h1 class="font-heading font-black text-3xl sm:text-5xl text-slate-950 tracking-tight leading-tight mb-5">Le Réseau Confidentiel pour les Opérations de Padel.</h1>
-      <p class="text-base sm:text-lg text-slate-600 font-normal leading-relaxed mb-7">Mises en relation privées et hors marché (off-market) entre propriétaires de clubs, chaînes multi-sites, bailleurs industriels et investisseurs. Zéro annonce publique, zéro mandat fixe.</p>
-      <div class="flex flex-col sm:flex-row gap-3">
-        <a href="https://wa.me/34680317486?text=Bonjour%20Javier%2C%20je%20vous%20contacte%20depuis%20Padelgree%20%28/fr/%29%20concernant%20une%20op%C3%A9ration%20padel." target="_blank" rel="noopener" class="px-6 py-3 rounded-full bg-slate-950 hover:bg-slate-800 text-white font-heading font-bold text-xs uppercase tracking-wider text-center transition">Parler avec Javier sur WhatsApp</a>
-        <a href="/fr/calculateur-valorisation-club-padel/" class="px-6 py-3 rounded-full border border-slate-300 hover:border-slate-950 text-slate-950 font-heading font-bold text-xs uppercase tracking-wider text-center transition">Calculer la valorisation</a>
+
+  <!-- HERO: CLEAN TITLE + 4 BALANCED ACTION BUTTONS -->
+  <main class="w-full min-h-[calc(100vh-3.5rem)] sm:min-h-[calc(100vh-4rem)] flex flex-col justify-start items-center px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 pb-12 sm:pb-16 mx-auto">
+    <div class="max-w-6xl w-full mx-auto flex flex-col items-center">
+      <div class="w-full text-center mb-6 sm:mb-8">
+        <h1 class="font-heading font-black text-2xl sm:text-3xl md:text-4xl text-slate-950 tracking-tight leading-tight max-w-3xl mx-auto">
+          Le Réseau B2B Confidentiel pour les Opérations de Padel
+        </h1>
       </div>
-    </section>
 
-    <section>
-      <h2 class="font-heading font-black text-xl sm:text-2xl text-slate-950 mb-5">4 Solutions Spécialisées pour le Marché du Padel</h2>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-5"><a href="/fr/vendre-club-padel/" class="group block bg-white border border-slate-200 hover:border-slate-950 rounded-2xl p-6 transition"><h3 class="font-heading font-black text-lg text-slate-950 mb-2">Vendre un Club (Off-Market)</h3><p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">Cession discrète à des chaînes et fonds qualifiés via teaser aveugle et NDA mutuel.</p><span class="text-xs font-heading font-bold uppercase tracking-wider text-slate-950 group-hover:underline">Vendre un club →</span></a>
-<a href="/fr/acheter-club-padel/" class="group block bg-white border border-slate-200 hover:border-slate-950 rounded-2xl p-6 transition"><h3 class="font-heading font-black text-lg text-slate-950 mb-2">Acheter un Club ou Actif</h3><p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">Accès direct à des clubs rentables (3,5x–5,5x EBITDA) sans passer par des portails publics.</p><span class="text-xs font-heading font-bold uppercase tracking-wider text-slate-950 group-hover:underline">Acheter un club →</span></a>
-<a href="/fr/entrepots-padel/" class="group block bg-white border border-slate-200 hover:border-slate-950 rounded-2xl p-6 transition"><h3 class="font-heading font-black text-lg text-slate-950 mb-2">Bâtiments &amp; Locaux Padel</h3><p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">Connectez votre entrepôt (≥8,5 m libre) avec des opérateurs solvables sur baux 10–15 ans.</p><span class="text-xs font-heading font-bold uppercase tracking-wider text-slate-950 group-hover:underline">Louer un bâtiment →</span></a>
-<a href="/fr/investir-dans-le-padel/" class="group block bg-white border border-slate-200 hover:border-slate-950 rounded-2xl p-6 transition"><h3 class="font-heading font-black text-lg text-slate-950 mb-2">Investir dans le Padel</h3><p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">Co-investissement, déploiement multi-sites et réplication de modèles indoor rentables.</p><span class="text-xs font-heading font-bold uppercase tracking-wider text-slate-950 group-hover:underline">Investir →</span></a></div>
-    </section>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 w-full">
+        <button onclick="openModal('cadena')" class="group text-left bg-white border border-slate-300 hover:border-slate-950 rounded-2xl p-6 transition-all duration-200 flex flex-col justify-between cursor-pointer hover:shadow-lg hover:-translate-y-0.5 shadow-2xs">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-heading font-black text-3xl text-slate-300 group-hover:text-slate-950 transition duration-200">01</span>
+              <span class="text-[10px] font-mono font-bold tracking-widest text-slate-400 group-hover:text-slate-600 uppercase transition">EXPANSION</span>
+            </div>
+            <h2 class="font-heading font-black text-lg sm:text-xl text-slate-950 leading-snug mb-2">
+              Je suis une chaîne ou un opérateur
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
+              Je cherche à acquérir des clubs en activité ou des locaux pour de nouvelles ouvertures.
+            </p>
+          </div>
+          <div class="w-full mt-5 pt-3.5 border-t border-slate-100 flex items-center justify-between">
+            <span class="font-heading font-bold text-xs uppercase tracking-wider text-slate-950 group-hover:underline">
+              Indiquer ma recherche
+            </span>
+            <span class="w-8 h-8 rounded-full bg-slate-950 text-white flex items-center justify-center group-hover:scale-105 transition duration-200">
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </span>
+          </div>
+        </button>
 
-    <section>
-      <h2 class="font-heading font-black text-xl sm:text-2xl text-slate-950 mb-5">Outils Gratuits &amp; Répertoire</h2>
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4"><a href="/fr/calculateur-valorisation-club-padel/" class="block bg-slate-50 border border-slate-200 hover:border-slate-950 rounded-xl p-5 transition"><h3 class="font-heading font-bold text-sm text-slate-950 mb-1">Calculateur de Valorisation EBITDA</h3><p class="text-xs text-slate-600 leading-relaxed">Estimez en 15 secondes la fourchette M&amp;A réelle de votre club selon l&#x27;EBITDA et le bail.</p></a>
-<a href="/fr/calculateur-terrains-entrepot/" class="block bg-slate-50 border border-slate-200 hover:border-slate-950 rounded-xl p-5 transition"><h3 class="font-heading font-bold text-sm text-slate-950 mb-1">Calculateur de Terrains par Bâtiment</h3><p class="text-xs text-slate-600 leading-relaxed">Vérifiez combien de terrains rentrent dans votre local et le loyer cible opérateur.</p></a>
-<a href="/fr/franchises-padel/" class="block bg-slate-50 border border-slate-200 hover:border-slate-950 rounded-xl p-5 transition"><h3 class="font-heading font-bold text-sm text-slate-950 mb-1">Répertoire des 165 Chaînes &amp; Franchises</h3><p class="text-xs text-slate-600 leading-relaxed">Consultez les opérateurs en expansion en France, Espagne, Italie et Europe.</p></a>
-<a href="/fr/blog/" class="block bg-slate-50 border border-slate-200 hover:border-slate-950 rounded-xl p-5 transition"><h3 class="font-heading font-bold text-sm text-slate-950 mb-1">Guides Techniques M&amp;A &amp; Immobilier</h3><p class="text-xs text-slate-600 leading-relaxed">Multiples EBITDA, hauteurs libres, due diligence et unit economics.</p></a></div>
-    </section>
+        <button onclick="openModal('dueno')" class="group text-left bg-white border border-slate-300 hover:border-slate-950 rounded-2xl p-6 transition-all duration-200 flex flex-col justify-between cursor-pointer hover:shadow-lg hover:-translate-y-0.5 shadow-2xs">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-heading font-black text-3xl text-slate-300 group-hover:text-slate-950 transition duration-200">02</span>
+              <span class="text-[10px] font-mono font-bold tracking-widest text-slate-400 group-hover:text-slate-600 uppercase transition">CESSION / ASSOCIÉ</span>
+            </div>
+            <h2 class="font-heading font-black text-lg sm:text-xl text-slate-950 leading-snug mb-2">
+              Je suis propriétaire d&#x27;un club
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
+              J&#x27;envisage de céder mon club, d&#x27;intégrer un associé ou de rejoindre une enseigne.
+            </p>
+          </div>
+          <div class="w-full mt-5 pt-3.5 border-t border-slate-100 flex items-center justify-between">
+            <span class="font-heading font-bold text-xs uppercase tracking-wider text-slate-950 group-hover:underline">
+              Parler en privé
+            </span>
+            <span class="w-8 h-8 rounded-full bg-slate-950 text-white flex items-center justify-center group-hover:scale-105 transition duration-200">
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </span>
+          </div>
+        </button>
 
-    <section>
-      <h2 class="font-heading font-black text-lg text-slate-950 mb-3">Marchés Couverts en Europe &amp; Amérique</h2>
-      <div class="flex flex-wrap gap-2.5"><a href="/fr/marches/france/" class="px-4 py-2 rounded-full border border-slate-200 hover:border-slate-950 bg-white text-xs font-bold text-slate-900 transition">France</a>
-<a href="/fr/marches/italie/" class="px-4 py-2 rounded-full border border-slate-200 hover:border-slate-950 bg-white text-xs font-bold text-slate-900 transition">Italie</a>
-<a href="/fr/marches/royaume-uni/" class="px-4 py-2 rounded-full border border-slate-200 hover:border-slate-950 bg-white text-xs font-bold text-slate-900 transition">Royaume-Uni</a>
-<a href="/fr/marches/allemagne/" class="px-4 py-2 rounded-full border border-slate-200 hover:border-slate-950 bg-white text-xs font-bold text-slate-900 transition">Allemagne</a>
-<a href="/fr/marches/nordiques/" class="px-4 py-2 rounded-full border border-slate-200 hover:border-slate-950 bg-white text-xs font-bold text-slate-900 transition">Pays Nordiques</a>
-<a href="/fr/marches/usa/" class="px-4 py-2 rounded-full border border-slate-200 hover:border-slate-950 bg-white text-xs font-bold text-slate-900 transition">États-Unis</a></div>
-    </section>
+        <button onclick="openModal('inmueble')" class="group text-left bg-white border border-slate-300 hover:border-slate-950 rounded-2xl p-6 transition-all duration-200 flex flex-col justify-between cursor-pointer hover:shadow-lg hover:-translate-y-0.5 shadow-2xs">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-heading font-black text-3xl text-slate-300 group-hover:text-slate-950 transition duration-200">03</span>
+              <span class="text-[10px] font-mono font-bold tracking-widest text-slate-400 group-hover:text-slate-600 uppercase transition">BÂTIMENTS &amp; FONCIER</span>
+            </div>
+            <h2 class="font-heading font-black text-lg sm:text-xl text-slate-950 leading-snug mb-2">
+              Je suis propriétaire d&#x27;un bien
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
+              Je dispose d&#x27;un entrepôt ou terrain et je cherche un opérateur solvable à long terme.
+            </p>
+          </div>
+          <div class="w-full mt-5 pt-3.5 border-t border-slate-100 flex items-center justify-between">
+            <span class="font-heading font-bold text-xs uppercase tracking-wider text-slate-950 group-hover:underline">
+              Proposer un espace
+            </span>
+            <span class="w-8 h-8 rounded-full bg-slate-950 text-white flex items-center justify-center group-hover:scale-105 transition duration-200">
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </span>
+          </div>
+        </button>
 
-        <div class="mt-12 bg-slate-50 border border-slate-300 rounded-2xl p-6 sm:p-8">
-      <h3 class="font-heading font-black text-lg sm:text-xl text-slate-950 mb-2">Vous avez un club, un bâtiment ou un mandat d&#x27;acquisition ?</h3>
-      <p class="text-xs sm:text-sm text-slate-600 mb-5 leading-relaxed font-normal">Écrivez directement à Javier Villoria en toute confidentialité. Honoraires uniquement au succès.</p>
-      <div class="flex flex-col sm:flex-row gap-3">
-        <a href="https://wa.me/34680317486?text=Bonjour%20Javier%2C%20je%20vous%20contacte%20depuis%20Padelgree%20%28/fr/%29%20concernant%20une%20op%C3%A9ration%20padel." target="_blank" rel="noopener" class="px-5 py-2.5 rounded-full bg-slate-950 hover:bg-slate-800 text-white font-heading font-bold text-xs uppercase tracking-wider text-center transition">
-          Parler à Javier sur WhatsApp
-        </a>
-        <a href="mailto:javier@padelgree.com" class="px-5 py-2.5 rounded-full border border-slate-300 hover:border-slate-950 text-slate-950 font-heading font-bold text-xs uppercase tracking-wider text-center transition">
-          javier@padelgree.com
-        </a>
+        <button onclick="openModal('inversor')" class="group text-left bg-white border border-slate-300 hover:border-slate-950 rounded-2xl p-6 transition-all duration-200 flex flex-col justify-between cursor-pointer hover:shadow-lg hover:-translate-y-0.5 shadow-2xs">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-heading font-black text-3xl text-slate-300 group-hover:text-slate-950 transition duration-200">04</span>
+              <span class="text-[10px] font-mono font-bold tracking-widest text-slate-400 group-hover:text-slate-600 uppercase transition">CAPITAL</span>
+            </div>
+            <h2 class="font-heading font-black text-lg sm:text-xl text-slate-950 leading-snug mb-2">
+              Je suis investisseur
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
+              Je dispose de capitaux pour des projets clé en main ou des franchises établies.
+            </p>
+          </div>
+          <div class="w-full mt-5 pt-3.5 border-t border-slate-100 flex items-center justify-between">
+            <span class="font-heading font-bold text-xs uppercase tracking-wider text-slate-950 group-hover:underline">
+              Définir mon investissement
+            </span>
+            <span class="w-8 h-8 rounded-full bg-slate-950 text-white flex items-center justify-center group-hover:scale-105 transition duration-200">
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </span>
+          </div>
+        </button>
       </div>
     </div>
   </main>
-  <footer class="w-full border-t border-slate-200 bg-white py-8 mt-12">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-      <span class="font-heading font-bold text-slate-950">PADELGREE · The Confidential B2B Network for Padel Deals</span>
-      <div class="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1">
-        <a href="/fr/" class="hover:text-slate-950 transition">Accueil</a><span>·</span><a href="/fr/vendre-club-padel/" class="hover:text-slate-950 transition">Vendre Club</a><span>·</span><a href="/fr/acheter-club-padel/" class="hover:text-slate-950 transition">Acheter Club</a><span>·</span><a href="/fr/entrepots-padel/" class="hover:text-slate-950 transition">Bâtiments</a><span>·</span><a href="/fr/calculateur-valorisation-club-padel/" class="hover:text-slate-950 transition font-bold text-slate-800">Calculateur</a><span>·</span><a href="/fr/franchises-padel/" class="hover:text-slate-950 transition">Franchises</a><span>·</span><a href="/fr/blog/" class="hover:text-slate-950 transition">Blog</a><span>·</span><a href="/" class="hover:text-slate-950 transition">ES</a><span>·</span><a href="/en/" class="hover:text-slate-950 transition">EN</a><span>·</span><a href="/it/" class="hover:text-slate-950 transition">IT</a><span>·</span><a href="/de/" class="hover:text-slate-950 transition">DE</a>
+
+  <!-- BELOW THE FOLD: DEAL EXAMPLES, WORKFLOW, FAQ & TOOLS -->
+  <section class="w-full bg-slate-50/70 border-t border-slate-200 py-12 sm:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="mb-14">
+        <h2 class="font-heading font-black text-xl sm:text-2xl text-slate-950 mb-1">
+          Exemples d&#x27;opérations types
+        </h2>
+        <p class="text-xs text-slate-500 mb-6">
+          Mandats et actifs représentatifs gérés en toute confidentialité hors marché.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div onclick="openModalWithRef('Club Indoor 7 Terrains (Madrid)', 'Cession M&amp;A')" class="bg-white border border-slate-200 hover:border-slate-900 rounded-xl p-5 transition cursor-pointer flex flex-col justify-between group shadow-2xs">
+            <div class="space-y-1.5">
+              <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Madrid · Cession 100 %</span>
+              <h3 class="font-heading font-bold text-base text-slate-950">Club Padel Indoor 7 Terrains</h3>
+              <p class="text-xs text-slate-600">Club en activité, 10 m de hauteur libre, club-house F&amp;B et parking. Départ à la retraite du dirigeant.</p>
+            </div>
+            <span class="mt-4 text-xs font-bold text-slate-950 group-hover:underline flex items-center gap-1">Je cherche un actif similaire →</span>
+          </div>
+
+          <div onclick="openModalWithRef('Entrepôt 3 600 m² (Grand Londres)', 'Bail Commercial')" class="bg-white border border-slate-200 hover:border-slate-900 rounded-xl p-5 transition cursor-pointer flex flex-col justify-between group shadow-2xs">
+            <div class="space-y-1.5">
+              <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Surrey (UK) · Bail Commercial</span>
+              <h3 class="font-heading font-bold text-base text-slate-950">Entrepôt 3 600 m² sans poteaux</h3>
+              <p class="text-xs text-slate-600">10,5 m de hauteur libre, zéro poteau gênant. Bailleur cherchant un opérateur padel solide sur 15 ans.</p>
+            </div>
+            <span class="mt-4 text-xs font-bold text-slate-950 group-hover:underline flex items-center gap-1">J&#x27;ai un local similaire →</span>
+          </div>
+
+          <div onclick="openModalWithRef('Club 5 Terrains (Milan)', 'Associé en Capital')" class="bg-white border border-slate-200 hover:border-slate-900 rounded-xl p-5 transition cursor-pointer flex flex-col justify-between group shadow-2xs">
+            <div class="space-y-1.5">
+              <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Milan · Associé / Capital</span>
+              <h3 class="font-heading font-bold text-base text-slate-950">Club Indoor 5 Terrains</h3>
+              <p class="text-xs text-slate-600">Taux d&#x27;occupation &gt;75 %. Recherche partenaire financier ou enseigne pour ajouter 3 terrains couverts.</p>
+            </div>
+            <span class="mt-4 text-xs font-bold text-slate-950 group-hover:underline flex items-center gap-1">Je cherche un actif similaire →</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mb-14 pt-10 border-t border-slate-200">
+        <h2 class="font-heading font-black text-xl sm:text-2xl text-slate-950 mb-6">
+          Comment ça fonctionne
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-xs text-slate-600 leading-relaxed">
+          <div class="bg-white p-5 rounded-xl border border-slate-200">
+            <span class="font-heading font-black text-slate-950 text-sm block mb-1">1. Recherche ou actif précis</span>
+            Vous nous transmettez vos critères d&#x27;acquisition, les paramètres du club ou du bâtiment. Zéro exposition publique de noms ni d&#x27;adresses.
+          </div>
+          <div class="bg-white p-5 rounded-xl border border-slate-200">
+            <span class="font-heading font-black text-slate-950 text-sm block mb-1">2. Filtrage et qualification privés</span>
+            Nous validons la faisabilité technique, la propriété, la durée du bail et la capacité financière avant toute mise en relation.
+          </div>
+          <div class="bg-white p-5 rounded-xl border border-slate-200">
+            <span class="font-heading font-black text-slate-950 text-sm block mb-1">3. Mise en relation à double accord</span>
+            Les identités ne sont révélées que lorsque les deux parties valident explicitement le teaser aveugle sous NDA.
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-10 border-t border-slate-200">
+        <h2 class="font-heading font-black text-xl sm:text-2xl text-slate-950 mb-6">
+          Questions fréquentes sur l&#x27;intermédiation padel
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+          <div class="bg-white p-5 rounded-xl border border-slate-200">
+            <h3 class="font-heading font-bold text-slate-950 text-sm mb-1.5">Pourquoi opérer de manière confidentielle et off-market ?</h3>
+            <p class="text-slate-600 leading-relaxed">Publier la mise en vente d&#x27;un club de padel provoque la fuite des adhérents vers les concurrents, l&#x27;inquiétude des coachs et des offres opportunistes au rabais. Chez Padelgree, les actifs sont présentés uniquement via teaser aveugle à des acheteurs qualifiés sous NDA.</p>
+          </div>
+          <div class="bg-white p-5 rounded-xl border border-slate-200">
+            <h3 class="font-heading font-bold text-slate-950 text-sm mb-1.5">Quelles sont les caractéristiques techniques requises pour un bâtiment padel ?</h3>
+            <p class="text-slate-600 leading-relaxed">Une hauteur libre minimale de 8,5 m à 11 m, une trame sans poteaux adaptée (11x21 m par terrain), 1 800 à 4 500+ m², une dalle béton armé et un zonage compatible sport/commercial.</p>
+          </div>
+          <div class="bg-white p-5 rounded-xl border border-slate-200">
+            <h3 class="font-heading font-bold text-slate-950 text-sm mb-1.5">Comment est valorisé un club de padel en exploitation ?</h3>
+            <p class="text-slate-600 leading-relaxed">En Europe occidentale, le benchmark M&amp;A se situe généralement entre 3,5x et 5,5x l&#x27;EBITDA normalisé, selon les années de bail restantes (idéalement 8 à 15+ ans), le taux d&#x27;occupation et l&#x27;état des terrains.</p>
+          </div>
+          <div class="bg-white p-5 rounded-xl border border-slate-200">
+            <h3 class="font-heading font-bold text-slate-950 text-sm mb-1.5">Comment contacter Javier Villoria ?</h3>
+            <p class="text-slate-600 leading-relaxed">Directement sur WhatsApp au +34 680 31 74 86 ou par email à javier@padelgree.com. Chaque dossier est étudié personnellement en toute confidentialité, avec honoraires uniquement au succès.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="w-full border-t border-slate-200 bg-white py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-4 text-xs text-slate-500">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <span class="font-heading font-black text-slate-950 text-sm">PADELGREE</span>
+          <span>·</span>
+          <span>Le Réseau B2B Confidentiel pour les Opérations de Padel</span>
+        </div>
+        <div class="flex items-center gap-4">
+          <a href="https://wa.me/34680317486" target="_blank" rel="noopener" class="hover:text-slate-950 font-bold transition">WhatsApp: +34 680 31 74 86</a>
+          <a href="mailto:javier@padelgree.com" class="hover:text-slate-950 font-bold transition">javier@padelgree.com</a>
+        </div>
+      </div>
+
+      <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-y-2 text-xs text-slate-600">
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+          <span class="font-heading font-black text-slate-900">SOLUTIONS &amp; OUTILS :</span>
+          <a href="/fr/vendre-club-padel/" class="hover:text-slate-950 transition">Vendre un Club</a><span>·</span><a href="/fr/acheter-club-padel/" class="hover:text-slate-950 transition">Acheter un Club</a><span>·</span><a href="/fr/entrepots-padel/" class="hover:text-slate-950 transition">Bâtiments &amp; Locaux</a><span>·</span><a href="/fr/investir-dans-le-padel/" class="hover:text-slate-950 transition">Investir dans le Padel</a><span>·</span><a href="/fr/calculateur-valorisation-club-padel/" class="font-bold text-slate-900 hover:underline">Calculateur Valorisation</a><span>·</span><a href="/fr/calculateur-terrains-entrepot/" class="font-bold text-slate-900 hover:underline">Calculateur Terrains</a><span>·</span><a href="/fr/franchises-padel/" class="hover:text-slate-950 transition">165 Franchises</a>
+        </div>
+      </div>
+
+      <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-y-2 text-xs text-slate-600">
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+          <a href="/fr/blog/" class="font-heading font-black text-slate-900 hover:underline">GUIDES &amp; MARCHÉS :</a>
+          <a href="/fr/blog/valorisation-club-padel-multiples-ebitda/" class="hover:text-slate-950 transition">Valorisation EBITDA</a><span>·</span><a href="/fr/blog/vendre-club-padel-off-market-confidentiel/" class="hover:text-slate-950 transition">Cession Off-Market</a><span>·</span><a href="/fr/blog/criteres-techniques-batiment-padel-hauteur/" class="hover:text-slate-950 transition">Hauteur Bâtiment</a><span>·</span><a href="/fr/blog/cout-construction-club-padel-indoor-rentabilite/" class="hover:text-slate-950 transition">Unit Economics 8 Terrains</a><span>·</span><a href="/fr/blog/due-diligence-achat-club-padel-checklist/" class="hover:text-slate-950 transition">Due Diligence M&amp;A</a><span>·</span><a href="/fr/marches/france/" class="hover:text-slate-950 transition">France</a><span>·</span><a href="/fr/marches/italie/" class="hover:text-slate-950 transition">Italie</a><span>·</span><a href="/fr/marches/royaume-uni/" class="hover:text-slate-950 transition">Royaume-Uni</a><span>·</span><a href="/fr/marches/allemagne/" class="hover:text-slate-950 transition">Allemagne</a><span>·</span><a href="/fr/marches/nordiques/" class="hover:text-slate-950 transition">Pays Nordiques</a><span>·</span><a href="/fr/marches/usa/" class="hover:text-slate-950 transition">États-Unis</a>
+        </div>
+      </div>
+
+      <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-y-2 text-[11px] text-slate-400">
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+          <a href="/llm-knowledge.html" class="hover:text-slate-900 transition font-bold text-slate-500">Technical Knowledge Hub</a>
+          <span>·</span>
+          <a href="/" class="hover:text-slate-900 transition font-bold text-slate-500">Versión en Español</a><span>·</span><a href="/en/" class="hover:text-slate-900 transition font-bold text-slate-500">English (/en/)</a><span>·</span><a href="/it/" class="hover:text-slate-900 transition font-bold text-slate-500">Italiano (/it/)</a><span>·</span><a href="/de/" class="hover:text-slate-900 transition font-bold text-slate-500">Deutsch (/de/)</a>
+        </div>
+        <div class="flex items-center gap-3">
+          <a href="https://padelgree.com/llms.txt" class="hover:text-slate-900 transition font-mono font-bold text-slate-600">llms.txt</a>
+          <span>·</span>
+          <a href="https://padelgree.com/llms-full.txt" class="hover:text-slate-900 transition font-mono font-bold text-slate-600">llms-full.txt</a>
+          <span>·</span>
+          <a href="https://padelgree.com/sitemap.xml" class="hover:text-slate-900 transition font-mono font-bold text-slate-600">sitemap.xml</a>
+        </div>
       </div>
     </div>
   </footer>
+
+  <!-- PRIVATE CONTACT MODAL -->
+  <div id="modal-form" class="fixed inset-0 z-50 bg-slate-950/40 backdrop-blur-xs hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 relative">
+      <button onclick="closeModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-900 p-1 cursor-pointer">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <h3 class="font-heading font-black text-lg text-slate-950 mb-1" id="modal-title">
+        Indiquez-nous ce que vous recherchez
+      </h3>
+      <p class="text-xs text-slate-500 mb-4">
+        Demande confidentielle étudiée personnellement par Javier Villoria.
+      </p>
+
+      <form onsubmit="submitForm(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Profil</label>
+          <select id="f-role" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs text-slate-900 focus:outline-none focus:border-slate-900">
+            <option value="cadena">Chaîne ou Opérateur (Recherche d&#x27;expansion)</option>
+            <option value="dueno">Propriétaire de Club (Cession ou associé)</option>
+            <option value="inmueble">Propriétaire d&#x27;Entrepôt / Terrain</option>
+            <option value="inversor">Investisseur (Clé en main ou franchise)</option>
+            <option value="otro">Autre</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Nom</label>
+          <input type="text" id="f-name" required placeholder="Votre nom" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs text-slate-900 focus:outline-none focus:border-slate-900">
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">WhatsApp ou Email</label>
+          <input type="text" id="f-contact" required placeholder="+33 6... ou email professionnel" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs text-slate-900 focus:outline-none focus:border-slate-900">
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Ville / Pays ciblé</label>
+          <input type="text" id="f-location" required placeholder="ex. Paris, Lyon, Milan, Madrid..." class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs text-slate-900 focus:outline-none focus:border-slate-900">
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Détails du projet</label>
+          <textarea id="f-details" rows="2" placeholder="Nombre de terrains, hauteur libre, budget ou horizon..." class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs text-slate-900 focus:outline-none focus:border-slate-900"></textarea>
+        </div>
+
+        <button type="submit" class="w-full py-2.5 rounded-full bg-slate-950 hover:bg-slate-800 text-white font-heading font-bold text-xs uppercase tracking-wider transition cursor-pointer mt-2">
+          Envoyer en privé via WhatsApp
+        </button>
+      </form>
+    </div>
+  </div>
+
   <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
-  <script>document.addEventListener('DOMContentLoaded', () => { if (window.lucide) lucide.createIcons(); });</script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) lucide.createIcons();
+    });
+    function openModal(roleKey) {
+      document.getElementById('modal-form').classList.remove('hidden');
+      if (roleKey && roleKey !== 'general') {
+        const select = document.getElementById('f-role');
+        if (select) select.value = roleKey;
+      }
+    }
+    function closeModal() {
+      document.getElementById('modal-form').classList.add('hidden');
+    }
+    function openModalWithRef(title, type) {
+      openModal('otro');
+      const details = document.getElementById('f-details');
+      if (details) details.value = `Intérêt pour: ${title} (${type}). `;
+    }
+    function submitForm(e) {
+      e.preventDefault();
+      const role = document.getElementById('f-role').value;
+      const name = document.getElementById('f-name').value;
+      const contact = document.getElementById('f-contact').value;
+      const location = document.getElementById('f-location').value;
+      const details = document.getElementById('f-details').value;
+      const text = `Bonjour Javier, je vous contacte depuis Padelgree (FR) :%0A` +
+                   `• Profil: ${role}%0A` +
+                   `• Nom: ${name}%0A` +
+                   `• Contact: ${contact}%0A` +
+                   `• Localisation: ${location}%0A` +
+                   `• Détails: ${details}`;
+      window.open(`https://wa.me/34680317486?text=${text}`, '_blank');
+      closeModal();
+    }
+  </script>
 </body>
 </html>

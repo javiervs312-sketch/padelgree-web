@@ -20,7 +20,7 @@ import urllib.parse
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 
-from _templates import ROUTES_4, build_head, build_header, build_footer, cta_box, route_hreflangs  # noqa: E402
+from _templates import ROUTES_4, build_head, build_header, build_footer, cta_box, render_landing_home, route_hreflangs  # noqa: E402
 
 SITE = "https://padelgree.com"
 LANG = "de"
@@ -41,101 +41,88 @@ HOME_DE = {
     "title": "Padelgree | Padel-Clubs Off-Market Kaufen & Verkaufen",
     "desc": "Vertrauliches B2B-Netzwerk für Padel-Deals: diskreter Verkauf und Kauf von Padel-Clubs, Gewerbehallen ab 8,5 m Höhe und Kapital in Deutschland & Europa.",
     "keywords": "padel club verkaufen, padel club kaufen, padel halle mieten, in padel investieren, padel club bewertung EBITDA, M&A padel Deutschland",
-    "eyebrow": "VERTRAULICHES B2B-NETZWERK · DACH, EUROPA & WELTWEIT",
-    "h1": "Das vertrauliche Netzwerk für Padel-Transaktionen.",
-    "lead": "Diskrete Off-Market-Vermittlung zwischen Club-Eigentümern, Multi-Club-Ketten, Hallenbesitzern und Investoren. Keine öffentlichen Inserate, keine Vorausgebühren.",
-    "cta_primary": "Mit Javier auf WhatsApp sprechen",
-    "cta_secondary": "Clubwert berechnen",
-    "pillars_title": "4 Spezialisierte Lösungen für den Padel-Markt",
-    "pillars": [
-        ("Padel-Club verkaufen (Off-Market)", "Diskreter Verkauf an geprüfte Betreiber und Fonds per anonymem Teaser und beidseitigem NDA.", "/de/padel-club-verkaufen/", "Club verkaufen"),
-        ("Padel-Club kaufen", "Direkter Zugang zu profitablen Bestandsclubs (3,5x–5,5x EBITDA) abseits öffentlicher Portale.", "/de/padel-club-kaufen/", "Club kaufen"),
-        ("Hallen & Gewerbeflächen", "Vernetzen Sie Ihre Halle (≥8,5 m lichte Höhe) mit solventen Padel-Betreibern auf 10–15 Jahre.", "/de/padel-hallen/", "Halle anbieten"),
-        ("In Padel investieren", "Co-Investments, schlüsselfertige Anlagen und Multi-Standort-Rollouts mit bewährten Betreibern.", "/de/in-padel-investieren/", "Investieren"),
+    "nav_franchises": "Franchises",
+    "nav_val": "Bewertung",
+    "nav_contact": "Kontakt",
+    "h1": "Das Vertrauliche B2B-Netzwerk für Padel-Transaktionen",
+    "roles": [
+        ("cadena", "EXPANSION", "Ich bin eine Kette oder ein Betreiber", "Ich suche bestehende Padel-Clubs zur Übernahme oder geeignete Hallen für neue Standorte.", "Suche angeben"),
+        ("dueno", "VERKAUF / PARTNER", "Ich bin Club-Eigentümer", "Ich erwäge den Verkauf meines Clubs, einen Kapitalpartner oder den Anschluss an eine Kette.", "Privat sprechen"),
+        ("inmueble", "HALLEN & FLÄCHEN", "Ich bin Immobilieneigentümer", "Ich habe eine Gewerbehalle oder ein Grundstück und suche einen solventen Padel-Betreiber.", "Fläche anbieten"),
+        ("inversor", "KAPITAL", "Ich bin Investor", "Ich verfüge über Kapital für schlüsselfertige Padel-Projekte oder etablierte Franchises.", "Investment definieren"),
     ],
-    "tools_title": "Kostenlose Rechner & Verzeichnis",
-    "tools": [
-        ("EBITDA-Bewertungsrechner", "Schätzen Sie in 15 Sekunden den realistischen M&A-Verkaufswert Ihres Padel-Clubs.", "/de/padel-club-bewertungsrechner/"),
-        ("Hallen-Kapazitätsrechner", "Prüfen Sie, wie viele Indoor-Courts in Ihre Halle passen und welche Miete erzielbar ist.", "/de/padel-hallen-plaetze-rechner/"),
-        ("Verzeichnis der 165 Ketten & Franchises", "Übersicht aktiver Betreiber in Deutschland, Österreich, Schweiz, Spanien und Europa.", "/de/padel-franchises/"),
-        ("M&A & Immobilien-Ratgeber", "EBITDA-Multiples, Hallenhöhen, Due Diligence und Unit Economics für Betreiber.", "/de/blog/"),
+    "examples_h": "Beispielhafte Transaktionen",
+    "examples_sub": "Repräsentative Mandate und Assets, die diskret off-market betreut werden.",
+    "examples": [
+        ("7-Court Indoor-Club (Madrid)", "M&A Exit", "Madrid · 100 % Verkauf", "7-Court Indoor Padel-Club", "Laufender Betrieb mit 10 m lichter Höhe, Gastro-Lounge und Parkplätzen. Altersnachfolge.", "Ähnlichen Club suchen"),
+        ("3.600 m² Halle (Großraum London)", "Gewerbemietvertrag", "Surrey (UK) · Gewerbemiete", "3.600 m² stützenfreie Halle", "10,5 m lichte Höhe, ohne Stützen. Eigentümer sucht bonitätsstarken Padel-Betreiber (15 Jahre).", "Ähnliche Halle anbieten"),
+        ("5-Court Club (Mailand)", "Eigenkapitalpartner", "Mailand · Kapitalpartner", "5-Court Indoor-Club", ">75 % Auslastung. Gesucht wird ein Kapitalpartner oder Co-Branding für 3 weitere Indoor-Courts.", "Ähnliches Investment suchen"),
     ],
-    "markets_title": "Abgedeckte Märkte in Europa & den USA",
-    "markets": [
-        ("Deutschland & DACH", "/de/maerkte/deutschland/"),
-        ("Frankreich", "/de/maerkte/frankreich/"),
-        ("Italien", "/de/maerkte/italien/"),
-        ("Großbritannien", "/de/maerkte/grossbritannien/"),
-        ("Skandinavien", "/de/maerkte/skandinavien/"),
-        ("USA", "/de/maerkte/usa/"),
+    "steps_h": "So funktioniert es",
+    "steps": [
+        ("1. Konkretes Such- oder Objektprofil", "Sie nennen uns Ihre Übernahmekriterien, Club-Kennzahlen oder Hallendaten. Keine öffentliche Nennung von Namen oder Adressen."),
+        ("2. Vertrauliche Vorprüfung & Matching", "Wir prüfen technische Machbarkeit, Eigentumsverhältnisse, Restlaufzeit des Mietvertrags und Kapitalnachweis vorab."),
+        ("3. Vorstellung mit beidseitiger Freigabe", "Identitäten werden erst offengelegt, wenn beide Seiten den anonymisierten Teaser unter NDA ausdrücklich freigeben."),
     ],
-    "cta_h": "Haben Sie einen Club, eine Halle oder ein Suchmandat?",
-    "cta_b": "Schreiben Sie direkt und vertraulich an Javier Villoria. Honorar ausschließlich bei erfolgreichem Abschluss.",
-    "wa": "Hallo Javier, ich kontaktiere dich über Padelgree (/de/) wegen einer Padel-Transaktion.",
+    "faqs_h": "Häufige Fragen zur Padel-Vermittlung",
+    "faqs": [
+        ("Warum vertraulich und off-market agieren?", "Ein öffentliches Verkaufsinserat führt zu Abwanderung von Spielern, Unruhe im Trainerteam und Preisabschlägen. Bei Padelgree werden Objekte ausschließlich per anonymem Teaser an geprüfte Käufer unter NDA vorgestellt."),
+        ("Welche technischen Maße braucht eine Padel-Halle?", "Mindestens 8,5 m bis 11,0 m lichte Höhe, stützenfreie Felder (11x21 m Raster pro Court), 1.800 bis 4.500+ m² Fläche, belastbare Bodenplatte und passende Sport-/Gewerbegenehmigung."),
+        ("Wie wird ein laufender Padel-Club bewertet?", "In Westeuropa liegt der M&A-Richtwert meist bei 3,5x bis 5,5x des bereinigten EBITDA, stark beeinflusst durch die Restlaufzeit des Mietvertrags (ideal 8–15+ Jahre), Auslastung und Zustand der Courts."),
+        ("Wie erreiche ich Javier Villoria direkt?", "Direkt per WhatsApp unter +34 680 31 74 86 oder per E-Mail an javier@padelgree.com. Jede Anfrage wird persönlich und vertraulich geprüft — Honorar nur bei Erfolg."),
+    ],
+    "footer_tagline": "Das Vertrauliche B2B-Netzwerk für Padel-Transaktionen",
+    "footer_solutions_label": "LÖSUNGEN & RECHNER:",
+    "footer_solutions": [
+        ("sell", "Club verkaufen"),
+        ("buy", "Club kaufen"),
+        ("warehouses", "Padel-Hallen"),
+        ("invest", "In Padel investieren"),
+        ("calc_val", "Bewertungsrechner"),
+        ("calc_wh", "Hallen-Plätze-Rechner"),
+        ("franchises", "165 Franchises"),
+    ],
+    "footer_research_label": "ANALYSEN & MÄRKTE:",
+    "footer_research": [
+        ("art_val", "EBITDA-Bewertung"),
+        ("art_sell", "Off-Market Verkauf"),
+        ("art_wh", "Hallenhöhe & Technik"),
+        ("art_unit", "8-Court Unit Economics"),
+        ("art_dd", "M&A Due Diligence"),
+        ("mkt_de", "Deutschland"),
+        ("mkt_fr", "Frankreich"),
+        ("mkt_it", "Italien"),
+        ("mkt_uk", "Großbritannien"),
+        ("mkt_no", "Skandinavien"),
+        ("mkt_us", "USA"),
+    ],
+    "modal_title": "Sagen Sie uns, wonach Sie suchen",
+    "modal_sub": "Vertrauliche Anfrage, persönlich geprüft von Javier Villoria.",
+    "modal_role_label": "Profil",
+    "modal_roles": [
+        ("cadena", "Kette oder Betreiber (Expansionssuche)"),
+        ("dueno", "Club-Eigentümer (Verkauf oder Partner)"),
+        ("inmueble", "Halleneigentümer / Grundstück"),
+        ("inversor", "Investor (Turnkey oder Franchise)"),
+        ("otro", "Sonstiges"),
+    ],
+    "modal_name_label": "Name",
+    "modal_name_ph": "Ihr Name",
+    "modal_contact_label": "WhatsApp oder E-Mail",
+    "modal_contact_ph": "+49 17... oder geschäftliche E-Mail",
+    "modal_loc_label": "Zielstadt / Land",
+    "modal_loc_ph": "z. B. Berlin, München, Hamburg, Zürich...",
+    "modal_det_label": "Kurze Projektdetails",
+    "modal_det_ph": "Anzahl Courts, Hallenhöhe, Budget oder Zeitplan...",
+    "modal_submit": "Vertraulich per WhatsApp senden",
+    "wa_prefix": "Hallo Javier, ich kontaktiere dich über Padelgree (DE):",
+    "wa_labels": {"profile": "Profil", "name": "Name", "contact": "Kontakt", "location": "Standort", "details": "Details"},
+    "ref_prefix": "Interesse an",
 }
 
 
 def build_home() -> None:
-    d = HOME_DE
-    canon = f"{SITE}/de/"
-    graph = [
-        {"@type": "WebSite", "@id": f"{canon}#website", "url": canon, "name": "Padelgree", "description": d["desc"], "inLanguage": LANG},
-        {"@type": "FinancialService", "name": "Padelgree", "url": canon, "email": "javier@padelgree.com", "telephone": "+34680317486", "description": d["desc"]},
-    ]
-    head = build_head(lang=LANG, title=d["title"], description=d["desc"], canonical=canon, keywords=d["keywords"], schema_graph=graph, **hrefs("home"))
-    header = build_header(LANG, alternates=ROUTES_4["home"])
-    footer = build_footer(LANG)
-    wa_url = "https://wa.me/34680317486?text=" + urllib.parse.quote(d["wa"])
-
-    pillars_html = "\n".join(
-        f'<a href="{href}" class="group block bg-white border border-slate-200 hover:border-slate-950 rounded-2xl p-6 transition">'
-        f'<h3 class="font-heading font-black text-lg text-slate-950 mb-2">{escape(t)}</h3>'
-        f'<p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">{escape(desc)}</p>'
-        f'<span class="text-xs font-heading font-bold uppercase tracking-wider text-slate-950 group-hover:underline">{escape(cta)} →</span>'
-        f'</a>'
-        for t, desc, href, cta in d["pillars"]
-    )
-    tools_html = "\n".join(
-        f'<a href="{href}" class="block bg-slate-50 border border-slate-200 hover:border-slate-950 rounded-xl p-5 transition">'
-        f'<h3 class="font-heading font-bold text-sm text-slate-950 mb-1">{escape(t)}</h3>'
-        f'<p class="text-xs text-slate-600 leading-relaxed">{escape(desc)}</p>'
-        f'</a>'
-        for t, desc, href in d["tools"]
-    )
-    mkts_html = "\n".join(
-        f'<a href="{href}" class="px-4 py-2 rounded-full border border-slate-200 hover:border-slate-950 bg-white text-xs font-bold text-slate-900 transition">{escape(name)}</a>'
-        for name, href in d["markets"]
-    )
-
-    body = f"""  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-16 flex-1 space-y-14">
-    <section class="max-w-3xl">
-      <span class="text-xs font-mono font-bold tracking-widest text-slate-400 uppercase block mb-3">{escape(d["eyebrow"])}</span>
-      <h1 class="font-heading font-black text-3xl sm:text-5xl text-slate-950 tracking-tight leading-tight mb-5">{escape(d["h1"])}</h1>
-      <p class="text-base sm:text-lg text-slate-600 font-normal leading-relaxed mb-7">{escape(d["lead"])}</p>
-      <div class="flex flex-col sm:flex-row gap-3">
-        <a href="{wa_url}" target="_blank" rel="noopener" class="px-6 py-3 rounded-full bg-slate-950 hover:bg-slate-800 text-white font-heading font-bold text-xs uppercase tracking-wider text-center transition">{escape(d["cta_primary"])}</a>
-        <a href="{ROUTES_4['calc_val'][LANG]}" class="px-6 py-3 rounded-full border border-slate-300 hover:border-slate-950 text-slate-950 font-heading font-bold text-xs uppercase tracking-wider text-center transition">{escape(d["cta_secondary"])}</a>
-      </div>
-    </section>
-
-    <section>
-      <h2 class="font-heading font-black text-xl sm:text-2xl text-slate-950 mb-5">{escape(d["pillars_title"])}</h2>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">{pillars_html}</div>
-    </section>
-
-    <section>
-      <h2 class="font-heading font-black text-xl sm:text-2xl text-slate-950 mb-5">{escape(d["tools_title"])}</h2>
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">{tools_html}</div>
-    </section>
-
-    <section>
-      <h2 class="font-heading font-black text-lg text-slate-950 mb-3">{escape(d["markets_title"])}</h2>
-      <div class="flex flex-wrap gap-2.5">{mkts_html}</div>
-    </section>
-
-    {cta_box(LANG, d["cta_h"], d["cta_b"], d["wa"])}
-  </main>"""
-    write_page("de/index.html", head + "\n" + header + "\n" + body + "\n" + footer)
+    write_page("de/index.html", render_landing_home(LANG, HOME_DE, SITE))
 
 
 # ── 2. MONEY PAGES & MARKET HUBS ─────────────────────────────────────────────

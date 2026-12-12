@@ -20,7 +20,7 @@ import urllib.parse
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 
-from _templates import ROUTES_4, build_head, build_header, build_footer, cta_box, route_hreflangs  # noqa: E402
+from _templates import ROUTES_4, build_head, build_header, build_footer, cta_box, render_landing_home, route_hreflangs  # noqa: E402
 
 SITE = "https://padelgree.com"
 
@@ -41,138 +41,171 @@ HOME_DATA = {
         "title": "Padelgree | Achat & Vente de Clubs de Padel Off-Market",
         "desc": "Réseau B2B confidentiel pour les opérations de padel : cession et acquisition de clubs, baux commerciaux pour bâtiments et capital en Europe.",
         "keywords": "vendre club padel, acheter club padel, bâtiment padel, investir dans le padel, valorisation club padel EBITDA, M&A padel France",
-        "eyebrow": "RÉSEAU B2B CONFIDENTIEL · EUROPE & MONDE",
-        "h1": "Le Réseau Confidentiel pour les Opérations de Padel.",
-        "lead": "Mises en relation privées et hors marché (off-market) entre propriétaires de clubs, chaînes multi-sites, bailleurs industriels et investisseurs. Zéro annonce publique, zéro mandat fixe.",
-        "cta_primary": "Parler avec Javier sur WhatsApp",
-        "cta_secondary": "Calculer la valorisation",
-        "pillars_title": "4 Solutions Spécialisées pour le Marché du Padel",
-        "pillars": [
-            ("Vendre un Club (Off-Market)", "Cession discrète à des chaînes et fonds qualifiés via teaser aveugle et NDA mutuel.", "/fr/vendre-club-padel/", "Vendre un club"),
-            ("Acheter un Club ou Actif", "Accès direct à des clubs rentables (3,5x–5,5x EBITDA) sans passer par des portails publics.", "/fr/acheter-club-padel/", "Acheter un club"),
-            ("Bâtiments & Locaux Padel", "Connectez votre entrepôt (≥8,5 m libre) avec des opérateurs solvables sur baux 10–15 ans.", "/fr/entrepots-padel/", "Louer un bâtiment"),
-            ("Investir dans le Padel", "Co-investissement, déploiement multi-sites et réplication de modèles indoor rentables.", "/fr/investir-dans-le-padel/", "Investir"),
+        "nav_franchises": "Franchises",
+        "nav_val": "Valorisation",
+        "nav_contact": "Contacter",
+        "h1": "Le Réseau B2B Confidentiel pour les Opérations de Padel",
+        "roles": [
+            ("cadena", "EXPANSION", "Je suis une chaîne ou un opérateur", "Je cherche à acquérir des clubs en activité ou des locaux pour de nouvelles ouvertures.", "Indiquer ma recherche"),
+            ("dueno", "CESSION / ASSOCIÉ", "Je suis propriétaire d'un club", "J'envisage de céder mon club, d'intégrer un associé ou de rejoindre une enseigne.", "Parler en privé"),
+            ("inmueble", "BÂTIMENTS & FONCIER", "Je suis propriétaire d'un bien", "Je dispose d'un entrepôt ou terrain et je cherche un opérateur solvable à long terme.", "Proposer un espace"),
+            ("inversor", "CAPITAL", "Je suis investisseur", "Je dispose de capitaux pour des projets clé en main ou des franchises établies.", "Définir mon investissement"),
         ],
-        "tools_title": "Outils Gratuits & Répertoire",
-        "tools": [
-            ("Calculateur de Valorisation EBITDA", "Estimez en 15 secondes la fourchette M&A réelle de votre club selon l'EBITDA et le bail.", "/fr/calculateur-valorisation-club-padel/"),
-            ("Calculateur de Terrains par Bâtiment", "Vérifiez combien de terrains rentrent dans votre local et le loyer cible opérateur.", "/fr/calculateur-terrains-entrepot/"),
-            ("Répertoire des 165 Chaînes & Franchises", "Consultez les opérateurs en expansion en France, Espagne, Italie et Europe.", "/fr/franchises-padel/"),
-            ("Guides Techniques M&A & Immobilier", "Multiples EBITDA, hauteurs libres, due diligence et unit economics.", "/fr/blog/"),
+        "examples_h": "Exemples d'opérations types",
+        "examples_sub": "Mandats et actifs représentatifs gérés en toute confidentialité hors marché.",
+        "examples": [
+            ("Club Indoor 7 Terrains (Madrid)", "Cession M&A", "Madrid · Cession 100 %", "Club Padel Indoor 7 Terrains", "Club en activité, 10 m de hauteur libre, club-house F&B et parking. Départ à la retraite du dirigeant.", "Je cherche un actif similaire"),
+            ("Entrepôt 3 600 m² (Grand Londres)", "Bail Commercial", "Surrey (UK) · Bail Commercial", "Entrepôt 3 600 m² sans poteaux", "10,5 m de hauteur libre, zéro poteau gênant. Bailleur cherchant un opérateur padel solide sur 15 ans.", "J'ai un local similaire"),
+            ("Club 5 Terrains (Milan)", "Associé en Capital", "Milan · Associé / Capital", "Club Indoor 5 Terrains", "Taux d'occupation >75 %. Recherche partenaire financier ou enseigne pour ajouter 3 terrains couverts.", "Je cherche un actif similaire"),
         ],
-        "markets_title": "Marchés Couverts en Europe & Amérique",
-        "markets": [
-            ("France", "/fr/marches/france/"),
-            ("Italie", "/fr/marches/italie/"),
-            ("Royaume-Uni", "/fr/marches/royaume-uni/"),
-            ("Allemagne", "/fr/marches/allemagne/"),
-            ("Pays Nordiques", "/fr/marches/nordiques/"),
-            ("États-Unis", "/fr/marches/usa/"),
+        "steps_h": "Comment ça fonctionne",
+        "steps": [
+            ("1. Recherche ou actif précis", "Vous nous transmettez vos critères d'acquisition, les paramètres du club ou du bâtiment. Zéro exposition publique de noms ni d'adresses."),
+            ("2. Filtrage et qualification privés", "Nous validons la faisabilité technique, la propriété, la durée du bail et la capacité financière avant toute mise en relation."),
+            ("3. Mise en relation à double accord", "Les identités ne sont révélées que lorsque les deux parties valident explicitement le teaser aveugle sous NDA."),
         ],
-        "cta_h": "Vous avez un club, un bâtiment ou un mandat d'acquisition ?",
-        "cta_b": "Écrivez directement à Javier Villoria en toute confidentialité. Honoraires uniquement au succès.",
-        "wa": "Bonjour Javier, je vous contacte depuis Padelgree (/fr/) concernant une opération padel.",
+        "faqs_h": "Questions fréquentes sur l'intermédiation padel",
+        "faqs": [
+            ("Pourquoi opérer de manière confidentielle et off-market ?", "Publier la mise en vente d'un club de padel provoque la fuite des adhérents vers les concurrents, l'inquiétude des coachs et des offres opportunistes au rabais. Chez Padelgree, les actifs sont présentés uniquement via teaser aveugle à des acheteurs qualifiés sous NDA."),
+            ("Quelles sont les caractéristiques techniques requises pour un bâtiment padel ?", "Une hauteur libre minimale de 8,5 m à 11 m, une trame sans poteaux adaptée (11x21 m par terrain), 1 800 à 4 500+ m², une dalle béton armé et un zonage compatible sport/commercial."),
+            ("Comment est valorisé un club de padel en exploitation ?", "En Europe occidentale, le benchmark M&A se situe généralement entre 3,5x et 5,5x l'EBITDA normalisé, selon les années de bail restantes (idéalement 8 à 15+ ans), le taux d'occupation et l'état des terrains."),
+            ("Comment contacter Javier Villoria ?", "Directement sur WhatsApp au +34 680 31 74 86 ou par email à javier@padelgree.com. Chaque dossier est étudié personnellement en toute confidentialité, avec honoraires uniquement au succès."),
+        ],
+        "footer_tagline": "Le Réseau B2B Confidentiel pour les Opérations de Padel",
+        "footer_solutions_label": "SOLUTIONS & OUTILS :",
+        "footer_solutions": [
+            ("sell", "Vendre un Club"),
+            ("buy", "Acheter un Club"),
+            ("warehouses", "Bâtiments & Locaux"),
+            ("invest", "Investir dans le Padel"),
+            ("calc_val", "Calculateur Valorisation"),
+            ("calc_wh", "Calculateur Terrains"),
+            ("franchises", "165 Franchises"),
+        ],
+        "footer_research_label": "GUIDES & MARCHÉS :",
+        "footer_research": [
+            ("art_val", "Valorisation EBITDA"),
+            ("art_sell", "Cession Off-Market"),
+            ("art_wh", "Hauteur Bâtiment"),
+            ("art_unit", "Unit Economics 8 Terrains"),
+            ("art_dd", "Due Diligence M&A"),
+            ("mkt_fr", "France"),
+            ("mkt_it", "Italie"),
+            ("mkt_uk", "Royaume-Uni"),
+            ("mkt_de", "Allemagne"),
+            ("mkt_no", "Pays Nordiques"),
+            ("mkt_us", "États-Unis"),
+        ],
+        "modal_title": "Indiquez-nous ce que vous recherchez",
+        "modal_sub": "Demande confidentielle étudiée personnellement par Javier Villoria.",
+        "modal_role_label": "Profil",
+        "modal_roles": [
+            ("cadena", "Chaîne ou Opérateur (Recherche d'expansion)"),
+            ("dueno", "Propriétaire de Club (Cession ou associé)"),
+            ("inmueble", "Propriétaire d'Entrepôt / Terrain"),
+            ("inversor", "Investisseur (Clé en main ou franchise)"),
+            ("otro", "Autre"),
+        ],
+        "modal_name_label": "Nom",
+        "modal_name_ph": "Votre nom",
+        "modal_contact_label": "WhatsApp ou Email",
+        "modal_contact_ph": "+33 6... ou email professionnel",
+        "modal_loc_label": "Ville / Pays ciblé",
+        "modal_loc_ph": "ex. Paris, Lyon, Milan, Madrid...",
+        "modal_det_label": "Détails du projet",
+        "modal_det_ph": "Nombre de terrains, hauteur libre, budget ou horizon...",
+        "modal_submit": "Envoyer en privé via WhatsApp",
+        "wa_prefix": "Bonjour Javier, je vous contacte depuis Padelgree (FR) :",
+        "wa_labels": {"profile": "Profil", "name": "Nom", "contact": "Contact", "location": "Localisation", "details": "Détails"},
+        "ref_prefix": "Intérêt pour",
     },
     "it": {
         "title": "Padelgree | Compravendita Club di Padel Off-Market",
         "desc": "Network B2B riservato per operazioni padel: cessione e acquisizione di club, capannoni industriali e capitali in Italia ed Europa.",
         "keywords": "vendere club padel, comprare club padel, capannoni padel, investire nel padel, valutazione club padel EBITDA, M&A padel Italia",
-        "eyebrow": "NETWORK B2B RISERVATO · EUROPA & MONDO",
-        "h1": "Il Network Riservato per le Operazioni nel Padel.",
-        "lead": "Connessioni private off-market tra proprietari di club, catene multi-sede, locatori industriali e investitori. Zero annunci pubblici, zero costi fissi.",
-        "cta_primary": "Parla con Javier su WhatsApp",
-        "cta_secondary": "Calcola valutazione club",
-        "pillars_title": "4 Soluzioni Verticali per il Mercato del Padel",
-        "pillars": [
-            ("Vendere un Club (Off-Market)", "Cessione riservata a catene e fondi qualificati tramite teaser cieco e NDA reciproco.", "/it/vendere-club-padel/", "Vendere un club"),
-            ("Comprare un Club o Asset", "Accesso diretto a club avviati (3,5x–5,5x EBITDA) fuori dai portali pubblici.", "/it/comprare-club-padel/", "Comprare un club"),
-            ("Capannoni & Immobili Padel", "Collega il tuo capannone (≥8,5 m sotto trave) con operatori solvibili su contratti 10–15 anni.", "/it/capannoni-padel/", "Affittare capannone"),
-            ("Investire nel Padel", "Co-investimento, roll-up multi-club ed espansione di format indoor ad alta resa.", "/it/investire-nel-padel/", "Investire"),
+        "nav_franchises": "Franchising",
+        "nav_val": "Valutazione",
+        "nav_contact": "Contattare",
+        "h1": "Il Network B2B Riservato per le Operazioni nel Padel",
+        "roles": [
+            ("cadena", "ESPANSIONE", "Sono una catena o operatore", "Cerco club avviati da acquisire o immobili idonei per nuove aperture.", "Indica ricerca"),
+            ("dueno", "CESSIONE / SOCIO", "Sono proprietario di un club", "Valuto la vendita del club, l'ingresso di un socio o l'affiliazione a un brand.", "Parla in privato"),
+            ("inmueble", "IMMOBILI & CAPANNONI", "Sono proprietario di un immobile", "Ho un capannone o terreno e cerco un operatore padel solvibile a lungo termine.", "Proponi spazio"),
+            ("inversor", "CAPITALE", "Sono un investitore", "Dispongo di capitale per progetti chiavi in mano o franchising consolidati.", "Definisci investimento"),
         ],
-        "tools_title": "Strumenti Gratuiti & Directory",
-        "tools": [
-            ("Calcolatore Valutazione EBITDA", "Stima in 15 secondi il range M&A reale del tuo club in base a EBITDA e durata affitto.", "/it/calcolatore-valutazione-club-padel/"),
-            ("Calcolatore Campi per Capannone", "Verifica quanti campi entrano nel tuo immobile e il canone sostenibile.", "/it/calcolatore-campi-capannone/"),
-            ("Directory 165 Catene & Franchising", "Esplora gli operatori in espansione in Italia, Spagna, Francia ed Europa.", "/it/franchising-padel/"),
-            ("Guide Tecniche M&A & Real Estate", "Multipli EBITDA, altezze minime, due diligence e unit economics.", "/it/blog/"),
+        "examples_h": "Esempi di operazioni tipo",
+        "examples_sub": "Mandati e asset rappresentativi gestiti privatamente off-market.",
+        "examples": [
+            ("Club Indoor 7 Campi (Madrid)", "Cessione M&A", "Madrid · Cessione 100%", "Club Padel Indoor 7 Campi", "Struttura avviata, 10 m altezza utile, lounge F&B e parcheggio. Uscita per pensionamento.", "Cerco qualcosa di simile"),
+            ("Capannone 3.600 mq (Greater London)", "Contratto di Affitto", "Surrey (UK) · Affitto Commerciale", "Capannone 3.600 mq senza pilastri", "10,5 m sotto trave, luce libera. Proprietà cerca operatore padel solvibile su 15 anni.", "Ho un immobile simile"),
+            ("Club 5 Campi (Milano)", "Socio di Capitale", "Milano · Socio / Capitale", "Club Indoor 5 Campi", "Occupazione >75%. Ricerca partner finanziario o catena in co-branding per aggiungere 3 campi.", "Cerco qualcosa di simile"),
         ],
-        "markets_title": "Mercati Coperti in Europa & America",
-        "markets": [
-            ("Italia", "/it/mercati/italia/"),
-            ("Francia", "/it/mercati/francia/"),
-            ("Regno Unito", "/it/mercati/regno-unito/"),
-            ("Germania", "/it/mercati/germania/"),
-            ("Paesi Nordici", "/it/mercati/nordici/"),
-            ("Stati Uniti", "/it/mercati/usa/"),
+        "steps_h": "Come funziona",
+        "steps": [
+            ("1. Ricerca o asset concreto", "Ci indichi i tuoi criteri di acquisizione, i dati del club o le specifiche del capannone. Zero esposizione pubblica di nomi o indirizzi."),
+            ("2. Filtro e verifica privata", "Validiamo fattibilità tecnica, proprietà, durata dell'affitto e solidità finanziaria prima di avviare qualsiasi contatto."),
+            ("3. Presentazione a doppio consenso", "Le identità vengono svelate solo quando entrambe le parti approvano esplicitamente il teaser cieco sotto NDA."),
         ],
-        "cta_h": "Hai un club, un capannone o un mandato di acquisizione?",
-        "cta_b": "Scrivi direttamente a Javier Villoria in totale riservatezza. Compenso solo a successo.",
-        "wa": "Ciao Javier, ti contatto da Padelgree (/it/) per un'operazione nel settore padel.",
+        "faqs_h": "Domande frequenti sull'intermediazione padel",
+        "faqs": [
+            ("Perché operare in modo riservato e off-market?", "Pubblicare la vendita di un club di padel genera fuga di clienti verso i concorrenti, incertezza tra i maestri e offerte opportunistiche al ribasso. Con Padelgree gli asset vengono proposti solo tramite teaser cieco ad acquirenti qualificati sotto NDA."),
+            ("Quali requisiti tecnici servono per un capannone padel?", "Altezza minima sotto trave da 8,5 m a 11 m, maglia strutturale priva di pilastri (11x21 m per campo), 1.800–4.500+ mq, platea in cemento armato e destinazione d'uso compatibile."),
+            ("Come viene valutato un club di padel avviato?", "In Europa occidentale il benchmark M&A si attesta normalmente tra 3,5x e 5,5x l'EBITDA normalizzato, in base agli anni residui di affitto (idealmente 8–15+), occupazione nelle fasce orarie e stato dei campi."),
+            ("Come contattare Javier Villoria?", "Direttamente su WhatsApp al +34 680 31 74 86 o via email a javier@padelgree.com. Ogni richiesta è gestita personalmente in totale riservatezza, con compenso solo a successo."),
+        ],
+        "footer_tagline": "Il Network B2B Riservato per le Operazioni nel Padel",
+        "footer_solutions_label": "SOLUZIONI & STRUMENTI:",
+        "footer_solutions": [
+            ("sell", "Vendere Club"),
+            ("buy", "Comprare Club"),
+            ("warehouses", "Capannoni Padel"),
+            ("invest", "Investire nel Padel"),
+            ("calc_val", "Calcolatore Valutazione"),
+            ("calc_wh", "Calcolatore Campi"),
+            ("franchises", "165 Franchising"),
+        ],
+        "footer_research_label": "GUIDE & MERCATI:",
+        "footer_research": [
+            ("art_val", "Valutazione EBITDA"),
+            ("art_sell", "Cessione Off-Market"),
+            ("art_wh", "Altezza Capannoni"),
+            ("art_unit", "Unit Economics 8 Campi"),
+            ("art_dd", "Due Diligence M&A"),
+            ("mkt_it", "Italia"),
+            ("mkt_fr", "Francia"),
+            ("mkt_uk", "Regno Unito"),
+            ("mkt_de", "Germania"),
+            ("mkt_no", "Paesi Nordici"),
+            ("mkt_us", "Stati Uniti"),
+        ],
+        "modal_title": "Indica cosa stai cercando",
+        "modal_sub": "Richiesta riservata esaminata personalmente da Javier Villoria.",
+        "modal_role_label": "Profilo",
+        "modal_roles": [
+            ("cadena", "Catena o Operatore (Ricerca espansione)"),
+            ("dueno", "Proprietario di Club (Vendita o socio)"),
+            ("inmueble", "Proprietario di Capannone / Terreno"),
+            ("inversor", "Investitore (Chiavi in mano o franchising)"),
+            ("otro", "Altro"),
+        ],
+        "modal_name_label": "Nome",
+        "modal_name_ph": "Il tuo nome",
+        "modal_contact_label": "WhatsApp o Email",
+        "modal_contact_ph": "+39 3... o email aziendale",
+        "modal_loc_label": "Città / Paese target",
+        "modal_loc_ph": "es. Milano, Roma, Parigi, Madrid...",
+        "modal_det_label": "Dettagli",
+        "modal_det_ph": "Numero campi, altezza utile, budget o tempistiche...",
+        "modal_submit": "Invia richiesta privata via WhatsApp",
+        "wa_prefix": "Ciao Javier, ti contatto da Padelgree (IT):",
+        "wa_labels": {"profile": "Profilo", "name": "Nome", "contact": "Contatto", "location": "Località", "details": "Dettagli"},
+        "ref_prefix": "Interesse per",
     },
 }
 
 
 def build_home(lang: str) -> None:
-    d = HOME_DATA[lang]
-    canon = f"{SITE}/{lang}/"
-    graph = [
-        {"@type": "WebSite", "@id": f"{canon}#website", "url": canon, "name": "Padelgree", "description": d["desc"], "inLanguage": lang},
-        {"@type": "FinancialService", "name": "Padelgree", "url": canon, "email": "javier@padelgree.com", "telephone": "+34680317486", "description": d["desc"]},
-    ]
-    head = build_head(lang=lang, title=d["title"], description=d["desc"], canonical=canon, keywords=d["keywords"], schema_graph=graph, **hrefs("home"))
-    header = build_header(lang, alternates=ROUTES_4["home"])
-    footer = build_footer(lang)
-    wa_url = "https://wa.me/34680317486?text=" + urllib.parse.quote(d["wa"])
-
-    pillars_html = "\n".join(
-        f'<a href="{href}" class="group block bg-white border border-slate-200 hover:border-slate-950 rounded-2xl p-6 transition">'
-        f'<h3 class="font-heading font-black text-lg text-slate-950 mb-2">{escape(t)}</h3>'
-        f'<p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">{escape(desc)}</p>'
-        f'<span class="text-xs font-heading font-bold uppercase tracking-wider text-slate-950 group-hover:underline">{escape(cta)} →</span>'
-        f'</a>'
-        for t, desc, href, cta in d["pillars"]
-    )
-    tools_html = "\n".join(
-        f'<a href="{href}" class="block bg-slate-50 border border-slate-200 hover:border-slate-950 rounded-xl p-5 transition">'
-        f'<h3 class="font-heading font-bold text-sm text-slate-950 mb-1">{escape(t)}</h3>'
-        f'<p class="text-xs text-slate-600 leading-relaxed">{escape(desc)}</p>'
-        f'</a>'
-        for t, desc, href in d["tools"]
-    )
-    mkts_html = "\n".join(
-        f'<a href="{href}" class="px-4 py-2 rounded-full border border-slate-200 hover:border-slate-950 bg-white text-xs font-bold text-slate-900 transition">{escape(name)}</a>'
-        for name, href in d["markets"]
-    )
-
-    body = f"""  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-16 flex-1 space-y-14">
-    <section class="max-w-3xl">
-      <span class="text-xs font-mono font-bold tracking-widest text-slate-400 uppercase block mb-3">{escape(d["eyebrow"])}</span>
-      <h1 class="font-heading font-black text-3xl sm:text-5xl text-slate-950 tracking-tight leading-tight mb-5">{escape(d["h1"])}</h1>
-      <p class="text-base sm:text-lg text-slate-600 font-normal leading-relaxed mb-7">{escape(d["lead"])}</p>
-      <div class="flex flex-col sm:flex-row gap-3">
-        <a href="{wa_url}" target="_blank" rel="noopener" class="px-6 py-3 rounded-full bg-slate-950 hover:bg-slate-800 text-white font-heading font-bold text-xs uppercase tracking-wider text-center transition">{escape(d["cta_primary"])}</a>
-        <a href="{ROUTES_4['calc_val'][lang]}" class="px-6 py-3 rounded-full border border-slate-300 hover:border-slate-950 text-slate-950 font-heading font-bold text-xs uppercase tracking-wider text-center transition">{escape(d["cta_secondary"])}</a>
-      </div>
-    </section>
-
-    <section>
-      <h2 class="font-heading font-black text-xl sm:text-2xl text-slate-950 mb-5">{escape(d["pillars_title"])}</h2>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">{pillars_html}</div>
-    </section>
-
-    <section>
-      <h2 class="font-heading font-black text-xl sm:text-2xl text-slate-950 mb-5">{escape(d["tools_title"])}</h2>
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">{tools_html}</div>
-    </section>
-
-    <section>
-      <h2 class="font-heading font-black text-lg text-slate-950 mb-3">{escape(d["markets_title"])}</h2>
-      <div class="flex flex-wrap gap-2.5">{mkts_html}</div>
-    </section>
-
-    {cta_box(lang, d["cta_h"], d["cta_b"], d["wa"])}
-  </main>"""
-    write_page(f"{lang}/index.html", head + "\n" + header + "\n" + body + "\n" + footer)
+    write_page(f"{lang}/index.html", render_landing_home(lang, HOME_DATA[lang], SITE))
 
 
 # ── 2. MONEY PAGES & MARKET HUBS ─────────────────────────────────────────────

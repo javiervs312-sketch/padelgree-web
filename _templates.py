@@ -332,3 +332,361 @@ def cta_box(lang: str, heading: str, body: str, wa_prefill: str) -> str:
         </a>
       </div>
     </div>"""
+
+
+def render_landing_home(lang: str, d: dict, site: str = "https://padelgree.com") -> str:
+    """Renderiza la portada B2B (ES/EN layout) con las 4 tarjetas interactivas, ejemplos, flujo, FAQ y modal."""
+    canon = f"{site}/{lang}/"
+    hrefs = route_hreflangs("home", site)
+    faq_schema = [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
+        for q, a in d["faqs"]
+    ]
+    graph = [
+        {
+            "@type": "WebSite",
+            "@id": f"{canon}#website",
+            "url": canon,
+            "name": "Padelgree",
+            "description": d["desc"],
+            "inLanguage": lang,
+        },
+        {
+            "@type": "FinancialService",
+            "@id": f"{site}/#organization",
+            "name": "Padelgree",
+            "alternateName": "Padelgree B2B Network",
+            "url": canon,
+            "logo": f"{site}/favicon.svg",
+            "priceRange": "Success Fee",
+            "currenciesAccepted": "EUR, GBP, USD",
+            "email": "javier@padelgree.com",
+            "telephone": "+34680317486",
+            "description": d["desc"],
+        },
+        {"@type": "FAQPage", "@id": f"{canon}#faq", "mainEntity": faq_schema},
+        {
+            "@type": "BreadcrumbList",
+            "@id": f"{canon}#breadcrumb",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": f"Padelgree {lang.upper()}", "item": canon}
+            ],
+        },
+    ]
+
+    head = build_head(
+        lang=lang,
+        title=d["title"],
+        description=d["desc"],
+        canonical=canon,
+        keywords=d["keywords"],
+        schema_graph=graph,
+        **hrefs,
+    )
+    lang_nav = build_lang_nav(lang, ROUTES_4["home"])
+
+    role_cards = []
+    for idx, (role_key, tag, title, desc, cta) in enumerate(d["roles"], 1):
+        num = f"{idx:02d}"
+        role_cards.append(
+            f"""        <button onclick="openModal('{role_key}')" class="group text-left bg-white border border-slate-300 hover:border-slate-950 rounded-2xl p-6 transition-all duration-200 flex flex-col justify-between cursor-pointer hover:shadow-lg hover:-translate-y-0.5 shadow-2xs">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-heading font-black text-3xl text-slate-300 group-hover:text-slate-950 transition duration-200">{num}</span>
+              <span class="text-[10px] font-mono font-bold tracking-widest text-slate-400 group-hover:text-slate-600 uppercase transition">{escape(tag)}</span>
+            </div>
+            <h2 class="font-heading font-black text-lg sm:text-xl text-slate-950 leading-snug mb-2">
+              {escape(title)}
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
+              {escape(desc)}
+            </p>
+          </div>
+          <div class="w-full mt-5 pt-3.5 border-t border-slate-100 flex items-center justify-between">
+            <span class="font-heading font-bold text-xs uppercase tracking-wider text-slate-950 group-hover:underline">
+              {escape(cta)}
+            </span>
+            <span class="w-8 h-8 rounded-full bg-slate-950 text-white flex items-center justify-center group-hover:scale-105 transition duration-200">
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </span>
+          </div>
+        </button>"""
+        )
+    roles_html = "\n\n".join(role_cards)
+
+    examples_html = "\n\n".join(
+        f"""          <div onclick="openModalWithRef('{escape(ref_title, quote=True)}', '{escape(ref_type, quote=True)}')" class="bg-white border border-slate-200 hover:border-slate-900 rounded-xl p-5 transition cursor-pointer flex flex-col justify-between group shadow-2xs">
+            <div class="space-y-1.5">
+              <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">{escape(meta)}</span>
+              <h3 class="font-heading font-bold text-base text-slate-950">{escape(title)}</h3>
+              <p class="text-xs text-slate-600">{escape(desc)}</p>
+            </div>
+            <span class="mt-4 text-xs font-bold text-slate-950 group-hover:underline flex items-center gap-1">{escape(cta)} →</span>
+          </div>"""
+        for ref_title, ref_type, meta, title, desc, cta in d["examples"]
+    )
+
+    steps_html = "\n".join(
+        f"""          <div class="bg-white p-5 rounded-xl border border-slate-200">
+            <span class="font-heading font-black text-slate-950 text-sm block mb-1">{escape(title)}</span>
+            {escape(desc)}
+          </div>"""
+        for title, desc in d["steps"]
+    )
+
+    faqs_html = "\n".join(
+        f"""          <div class="bg-white p-5 rounded-xl border border-slate-200">
+            <h3 class="font-heading font-bold text-slate-950 text-sm mb-1.5">{escape(q)}</h3>
+            <p class="text-slate-600 leading-relaxed">{escape(a)}</p>
+          </div>"""
+        for q, a in d["faqs"]
+    )
+
+    sol_links = "<span>·</span>".join(
+        f'<a href="{ROUTES_4[key][lang]}" class="hover:text-slate-950 transition">{escape(lbl)}</a>'
+        if key not in ("calc_val", "calc_wh")
+        else f'<a href="{ROUTES_4[key][lang]}" class="font-bold text-slate-900 hover:underline">{escape(lbl)}</a>'
+        for key, lbl in d["footer_solutions"]
+    )
+
+    res_links = "<span>·</span>".join(
+        f'<a href="{ROUTES_4[key][lang]}" class="hover:text-slate-950 transition">{escape(lbl)}</a>'
+        for key, lbl in d["footer_research"]
+    )
+
+    other_langs = [
+        ("es", "Versión en Español", "/"),
+        ("en", "English (/en/)", "/en/"),
+        ("fr", "Français (/fr/)", "/fr/"),
+        ("it", "Italiano (/it/)", "/it/"),
+        ("de", "Deutsch (/de/)", "/de/"),
+    ]
+    lang_links = "<span>·</span>".join(
+        f'<a href="{href}" class="hover:text-slate-900 transition font-bold text-slate-500">{lbl}</a>'
+        for lg, lbl, href in other_langs
+        if lg != lang
+    )
+
+    role_options = "\n".join(
+        f'            <option value="{val}">{escape(lbl)}</option>'
+        for val, lbl in d["modal_roles"]
+    )
+
+    wa_prefix = d["wa_prefix"]
+    wa_lbl_profile = d["wa_labels"]["profile"]
+    wa_lbl_name = d["wa_labels"]["name"]
+    wa_lbl_contact = d["wa_labels"]["contact"]
+    wa_lbl_loc = d["wa_labels"]["location"]
+    wa_lbl_det = d["wa_labels"]["details"]
+    ref_prefix = d["ref_prefix"]
+
+    return f"""{head}
+
+<body class="bg-white text-slate-900 font-sans font-medium antialiased selection:bg-slate-900 selection:text-white min-h-screen flex flex-col justify-between">
+
+  <!-- COMPACT STICKY HEADER -->
+  <header class="fixed top-0 left-0 w-full z-50 bg-white/95 backdrop-blur-md border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between">
+      <a href="/{lang}/" class="flex items-center">
+        <span class="font-heading font-black text-xl sm:text-2xl tracking-wider text-slate-950">PADELGREE</span>
+      </a>
+
+      <div class="flex items-center gap-1.5 sm:gap-4">
+        <a href="{ROUTES_4['blog'][lang]}" class="hidden sm:inline-block text-xs font-heading font-bold text-slate-700 hover:text-slate-950 tracking-wider uppercase transition">Blog</a>
+        <a href="{ROUTES_4['franchises'][lang]}" class="hidden sm:inline-block text-xs font-heading font-bold text-slate-700 hover:text-slate-950 tracking-wider uppercase transition">{escape(d['nav_franchises'])}</a>
+        <a href="{ROUTES_4['calc_val'][lang]}" class="hidden md:inline-block text-xs font-heading font-bold text-slate-700 hover:text-slate-950 tracking-wider uppercase transition">{escape(d['nav_val'])}</a>
+        {lang_nav}
+        <button onclick="openModal('general')" class="px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-full bg-slate-950 hover:bg-slate-800 text-white font-heading font-bold text-[11px] sm:text-xs uppercase tracking-wider transition cursor-pointer">
+          {escape(d['nav_contact'])}
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="h-14 sm:h-16 w-full" aria-hidden="true"></div>
+
+  <!-- HERO: CLEAN TITLE + 4 BALANCED ACTION BUTTONS -->
+  <main class="w-full min-h-[calc(100vh-3.5rem)] sm:min-h-[calc(100vh-4rem)] flex flex-col justify-start items-center px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 pb-12 sm:pb-16 mx-auto">
+    <div class="max-w-6xl w-full mx-auto flex flex-col items-center">
+      <div class="w-full text-center mb-6 sm:mb-8">
+        <h1 class="font-heading font-black text-2xl sm:text-3xl md:text-4xl text-slate-950 tracking-tight leading-tight max-w-3xl mx-auto">
+          {escape(d['h1'])}
+        </h1>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 w-full">
+{roles_html}
+      </div>
+    </div>
+  </main>
+
+  <!-- BELOW THE FOLD: DEAL EXAMPLES, WORKFLOW, FAQ & TOOLS -->
+  <section class="w-full bg-slate-50/70 border-t border-slate-200 py-12 sm:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="mb-14">
+        <h2 class="font-heading font-black text-xl sm:text-2xl text-slate-950 mb-1">
+          {escape(d['examples_h'])}
+        </h2>
+        <p class="text-xs text-slate-500 mb-6">
+          {escape(d['examples_sub'])}
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+{examples_html}
+        </div>
+      </div>
+
+      <div class="mb-14 pt-10 border-t border-slate-200">
+        <h2 class="font-heading font-black text-xl sm:text-2xl text-slate-950 mb-6">
+          {escape(d['steps_h'])}
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-xs text-slate-600 leading-relaxed">
+{steps_html}
+        </div>
+      </div>
+
+      <div class="pt-10 border-t border-slate-200">
+        <h2 class="font-heading font-black text-xl sm:text-2xl text-slate-950 mb-6">
+          {escape(d['faqs_h'])}
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+{faqs_html}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="w-full border-t border-slate-200 bg-white py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-4 text-xs text-slate-500">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <span class="font-heading font-black text-slate-950 text-sm">PADELGREE</span>
+          <span>·</span>
+          <span>{escape(d['footer_tagline'])}</span>
+        </div>
+        <div class="flex items-center gap-4">
+          <a href="https://wa.me/34680317486" target="_blank" rel="noopener" class="hover:text-slate-950 font-bold transition">WhatsApp: +34 680 31 74 86</a>
+          <a href="mailto:javier@padelgree.com" class="hover:text-slate-950 font-bold transition">javier@padelgree.com</a>
+        </div>
+      </div>
+
+      <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-y-2 text-xs text-slate-600">
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+          <span class="font-heading font-black text-slate-900">{escape(d['footer_solutions_label'])}</span>
+          {sol_links}
+        </div>
+      </div>
+
+      <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-y-2 text-xs text-slate-600">
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+          <a href="{ROUTES_4['blog'][lang]}" class="font-heading font-black text-slate-900 hover:underline">{escape(d['footer_research_label'])}</a>
+          {res_links}
+        </div>
+      </div>
+
+      <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-y-2 text-[11px] text-slate-400">
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+          <a href="/llm-knowledge.html" class="hover:text-slate-900 transition font-bold text-slate-500">Technical Knowledge Hub</a>
+          <span>·</span>
+          {lang_links}
+        </div>
+        <div class="flex items-center gap-3">
+          <a href="https://padelgree.com/llms.txt" class="hover:text-slate-900 transition font-mono font-bold text-slate-600">llms.txt</a>
+          <span>·</span>
+          <a href="https://padelgree.com/llms-full.txt" class="hover:text-slate-900 transition font-mono font-bold text-slate-600">llms-full.txt</a>
+          <span>·</span>
+          <a href="https://padelgree.com/sitemap.xml" class="hover:text-slate-900 transition font-mono font-bold text-slate-600">sitemap.xml</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- PRIVATE CONTACT MODAL -->
+  <div id="modal-form" class="fixed inset-0 z-50 bg-slate-950/40 backdrop-blur-xs hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 relative">
+      <button onclick="closeModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-900 p-1 cursor-pointer">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <h3 class="font-heading font-black text-lg text-slate-950 mb-1" id="modal-title">
+        {escape(d['modal_title'])}
+      </h3>
+      <p class="text-xs text-slate-500 mb-4">
+        {escape(d['modal_sub'])}
+      </p>
+
+      <form onsubmit="submitForm(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">{escape(d['modal_role_label'])}</label>
+          <select id="f-role" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs text-slate-900 focus:outline-none focus:border-slate-900">
+{role_options}
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">{escape(d['modal_name_label'])}</label>
+          <input type="text" id="f-name" required placeholder="{escape(d['modal_name_ph'], quote=True)}" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs text-slate-900 focus:outline-none focus:border-slate-900">
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">{escape(d['modal_contact_label'])}</label>
+          <input type="text" id="f-contact" required placeholder="{escape(d['modal_contact_ph'], quote=True)}" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs text-slate-900 focus:outline-none focus:border-slate-900">
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">{escape(d['modal_loc_label'])}</label>
+          <input type="text" id="f-location" required placeholder="{escape(d['modal_loc_ph'], quote=True)}" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs text-slate-900 focus:outline-none focus:border-slate-900">
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">{escape(d['modal_det_label'])}</label>
+          <textarea id="f-details" rows="2" placeholder="{escape(d['modal_det_ph'], quote=True)}" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs text-slate-900 focus:outline-none focus:border-slate-900"></textarea>
+        </div>
+
+        <button type="submit" class="w-full py-2.5 rounded-full bg-slate-950 hover:bg-slate-800 text-white font-heading font-bold text-xs uppercase tracking-wider transition cursor-pointer mt-2">
+          {escape(d['modal_submit'])}
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {{
+      if (window.lucide) lucide.createIcons();
+    }});
+    function openModal(roleKey) {{
+      document.getElementById('modal-form').classList.remove('hidden');
+      if (roleKey && roleKey !== 'general') {{
+        const select = document.getElementById('f-role');
+        if (select) select.value = roleKey;
+      }}
+    }}
+    function closeModal() {{
+      document.getElementById('modal-form').classList.add('hidden');
+    }}
+    function openModalWithRef(title, type) {{
+      openModal('otro');
+      const details = document.getElementById('f-details');
+      if (details) details.value = `{ref_prefix}: ${{title}} (${{type}}). `;
+    }}
+    function submitForm(e) {{
+      e.preventDefault();
+      const role = document.getElementById('f-role').value;
+      const name = document.getElementById('f-name').value;
+      const contact = document.getElementById('f-contact').value;
+      const location = document.getElementById('f-location').value;
+      const details = document.getElementById('f-details').value;
+      const text = `{wa_prefix}%0A` +
+                   `• {wa_lbl_profile}: ${{role}}%0A` +
+                   `• {wa_lbl_name}: ${{name}}%0A` +
+                   `• {wa_lbl_contact}: ${{contact}}%0A` +
+                   `• {wa_lbl_loc}: ${{location}}%0A` +
+                   `• {wa_lbl_det}: ${{details}}`;
+      window.open(`https://wa.me/34680317486?text=${{text}}`, '_blank');
+      closeModal();
+    }}
+  </script>
+</body>
+</html>"""
