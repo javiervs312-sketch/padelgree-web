@@ -69,34 +69,34 @@ def main():
   <meta property="og:image" content="https://padelgree.com/favicon.svg">
   <link rel="canonical" href="{BARO_ROUTES[lang]}">
   {hreflangs}
-  <link rel="stylesheet" href="/assets/padelgree.min.css">
+  <link rel="stylesheet" href="/assets/css/padelgree.min.css">
   <script type="application/ld+json">{json.dumps(ds_schema, ensure_ascii=False)}</script>
 </head>
-<body class="bg-slate-950 text-slate-100 antialiased">
-  <main class="max-w-4xl mx-auto px-6 py-14">
-    <p class="text-xs uppercase tracking-widest text-emerald-400 font-semibold mb-2">Padelgree Data · {total} Operators</p>
-    <h1 class="text-3xl font-bold text-white mb-4">{h1}</h1>
-    <p class="text-slate-300 text-lg leading-relaxed mb-8">{lead}</p>
+<body class="bg-white text-slate-800 antialiased">
+  <main class="max-w-4xl mx-auto px-6 py-12">
+    <p class="text-xs uppercase tracking-widest text-slate-500 font-semibold mb-2">Padelgree Data · {total} Operators</p>
+    <h1 class="text-3xl font-bold text-slate-950 mb-4">{h1}</h1>
+    <p class="text-slate-600 text-lg leading-relaxed mb-8">{lead}</p>
     <div class="grid md:grid-cols-2 gap-8 mb-10">
-      <section class="p-6 rounded-xl bg-slate-900 border border-slate-800">
-        <h2 class="text-xl font-bold text-white mb-3">{h_c}</h2>
-        <ul class="space-y-1 text-slate-300 text-sm">{top_c}</ul>
+      <section class="p-6 rounded-xl bg-slate-50 border border-slate-200">
+        <h2 class="text-xl font-bold text-slate-950 mb-3">{h_c}</h2>
+        <ul class="space-y-1 text-slate-600 text-sm">{top_c}</ul>
       </section>
-      <section class="p-6 rounded-xl bg-slate-900 border border-slate-800">
-        <h2 class="text-xl font-bold text-white mb-3">{h_s}</h2>
-        <ul class="space-y-1 text-slate-300 text-sm">{top_s}</ul>
+      <section class="p-6 rounded-xl bg-slate-50 border border-slate-200">
+        <h2 class="text-xl font-bold text-slate-950 mb-3">{h_s}</h2>
+        <ul class="space-y-1 text-slate-600 text-sm">{top_s}</ul>
       </section>
     </div>
-    <section class="p-6 rounded-xl bg-slate-900 border border-slate-800 mb-8">
-      <h2 class="text-xl font-bold text-white mb-3">{h_b}</h2>
-      <ul class="space-y-2 text-slate-300 text-sm">
+    <section class="p-6 rounded-xl bg-slate-50 border border-slate-200 mb-8">
+      <h2 class="text-xl font-bold text-slate-950 mb-3">{h_b}</h2>
+      <ul class="space-y-2 text-slate-600 text-sm">
         <li>• <strong>EBITDA Multiple (Indoor 6–12 courts):</strong> 3.5x – 5.5x normalised EBITDA</li>
         <li>• <strong>Minimum Clear Height:</strong> 8.5 m – 10.0 m (column-free)</li>
         <li>• <strong>Footprint per Court:</strong> 200 sqm + 35–45% ancillary areas</li>
         <li>• <strong>Target Lease Term:</strong> 10 – 15 years, rent &lt; 20% of gross revenue</li>
       </ul>
     </section>
-    <a href="{back_url}" class="inline-block px-5 py-3 rounded-lg border border-slate-700 text-slate-200">{back_lbl}</a>
+    <a href="{back_url}" class="inline-block px-5 py-3 rounded-lg border border-slate-200 text-slate-900">{back_lbl}</a>
   </main>
 </body>
 </html>"""

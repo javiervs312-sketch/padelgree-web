@@ -187,17 +187,17 @@ def build_author_pages():
   <meta property="og:image" content="https://padelgree.com/favicon.svg">
   <link rel="canonical" href="{d["url"]}">
   {hreflangs}
-  <link rel="stylesheet" href="/assets/padelgree.min.css">
+  <link rel="stylesheet" href="/assets/css/padelgree.min.css">
 </head>
-<body class="bg-slate-950 text-slate-100 antialiased">
-  <main class="max-w-3xl mx-auto px-6 py-16">
-    <p class="text-xs uppercase tracking-widest text-emerald-400 font-semibold mb-3">{d["role"]}</p>
-    <h1 class="text-3xl font-bold text-white mb-4">{d["h1"]}</h1>
-    <p class="text-slate-300 text-lg leading-relaxed mb-6">{d["lead"]}</p>
-    <ul class="text-slate-300 mb-8">{lis}</ul>
+<body class="bg-white text-slate-800 antialiased">
+  <main class="max-w-3xl mx-auto px-6 py-12">
+    <p class="text-xs uppercase tracking-widest text-slate-500 font-semibold mb-3">{d["role"]}</p>
+    <h1 class="text-3xl font-bold text-slate-950 mb-4">{d["h1"]}</h1>
+    <p class="text-slate-600 text-lg leading-relaxed mb-6">{d["lead"]}</p>
+    <ul class="text-slate-600 mb-8">{lis}</ul>
     <div class="flex flex-wrap gap-4">
-      <a href="https://wa.me/34680317486" class="px-5 py-3 rounded-lg bg-emerald-500 text-slate-950 font-semibold">{d["cta"]}</a>
-      <a href="{d["home_url"]}" class="px-5 py-3 rounded-lg border border-slate-700 text-slate-200">{d["home_lbl"]}</a>
+      <a href="https://wa.me/34680317486" class="px-5 py-3 rounded-lg bg-slate-950 text-white font-semibold">{d["cta"]}</a>
+      <a href="{d["home_url"]}" class="px-5 py-3 rounded-lg border border-slate-200 text-slate-900">{d["home_lbl"]}</a>
     </div>
   </main>
 </body>
