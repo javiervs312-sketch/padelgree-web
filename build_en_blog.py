@@ -121,7 +121,7 @@ EN_ARTICLES = [
             <tr><th class="p-3.5">Capex Line Item</th><th class="p-3.5">Estimated Cost Range (€)</th></tr>
           </thead>
           <tbody class="divide-y divide-slate-100">
-            <tr><td class="p-3.5 font-bold text-slate-950">8 Panoramic Courts (12mm glass + texturized turf + LED)</td><td class="p-3.5 font-mono font-bold">€175,000 – €225,000</td></tr>
+            <tr><td class="p-3.5 font-bold text-slate-950">8 Panoramic Courts (12mm glass + texturized turf + LED)</td><td class="p-3.5 font-mono font-bold">€190,000 – €240,000</td></tr>
             <tr><td class="p-3.5 font-bold text-slate-950">Concrete Slab Leveling &amp; Civil Works</td><td class="p-3.5 font-mono font-bold">€45,000 – €85,000</td></tr>
             <tr><td class="p-3.5 font-bold text-slate-950">Locker Rooms, Showers, Lounge &amp; F&amp;B Fit-Out</td><td class="p-3.5 font-mono font-bold">€90,000 – €160,000</td></tr>
             <tr><td class="p-3.5 font-bold text-slate-950">HVAC / HVLS Fans, Electrical Power &amp; Access Control</td><td class="p-3.5 font-mono font-bold">€80,000 – €145,000</td></tr>
