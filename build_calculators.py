@@ -131,7 +131,7 @@ def build_valuation_calc(lang: str):
         '<option value="aged">Requiere cambio de césped/LED (&gt;5 años)</option>'
     )
 
-    body = f"""  <main class="max-w-4xl mx-auto px-4 sm:px-6 py-10 sm:py-14 flex-1">
+    body = f"""  <main class="w-full max-w-4xl mx-auto px-4 sm:px-6 py-10 sm:py-14 flex-1">
     <nav class="flex items-center gap-2 text-xs text-slate-400 mb-6 font-mono">
       <a href="{"/en/" if is_en else "/"}" class="hover:text-slate-950 transition">{"Home" if is_en else "Inicio"}</a>
       <span>/</span>
@@ -322,7 +322,7 @@ def build_warehouse_calc(lang: str):
     header = build_header(lang, alternates=ROUTES_4["calc_wh"])
     footer = build_footer(lang)
 
-    body = f"""  <main class="max-w-4xl mx-auto px-4 sm:px-6 py-10 sm:py-14 flex-1">
+    body = f"""  <main class="w-full max-w-4xl mx-auto px-4 sm:px-6 py-10 sm:py-14 flex-1">
     <nav class="flex items-center gap-2 text-xs text-slate-400 mb-6 font-mono">
       <a href="{"/en/" if is_en else "/"}" class="hover:text-slate-950 transition">{"Home" if is_en else "Inicio"}</a>
       <span>/</span>

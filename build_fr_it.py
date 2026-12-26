@@ -247,7 +247,7 @@ def render_money_or_market(lang: str, route_key: str, cfg: dict) -> None:
         for t, u in cfg.get("related", [])
     )
 
-    body = f"""  <main class="max-w-4xl mx-auto px-4 sm:px-6 py-10 sm:py-14 flex-1">
+    body = f"""  <main class="w-full max-w-4xl mx-auto px-4 sm:px-6 py-10 sm:py-14 flex-1">
     <nav class="flex items-center gap-2 text-xs text-slate-400 mb-6 font-mono">{"".join(crumbs_html)}</nav>
     <div class="mb-8">
       <span class="text-xs font-mono font-bold tracking-widest text-slate-400 uppercase block mb-2">{escape(cfg["tag"])}</span>
@@ -562,7 +562,7 @@ def build_calculators() -> None:
         head_v = build_head(lang=lang, title=title_v, description=desc_v, canonical=canon_v, **hrefs("calc_val"))
         header_v = build_header(lang, alternates=ROUTES_4["calc_val"])
         footer_v = build_footer(lang)
-        body_v = f"""  <main class="max-w-4xl mx-auto px-4 sm:px-6 py-10 sm:py-14 flex-1">
+        body_v = f"""  <main class="w-full max-w-4xl mx-auto px-4 sm:px-6 py-10 sm:py-14 flex-1">
     <nav class="flex items-center gap-2 text-xs text-slate-400 mb-6 font-mono">
       <a href="/{lang}/" class="hover:text-slate-950 transition">{"Accueil" if is_fr else "Home"}</a><span>/</span>
       <span class="text-slate-900 font-bold">{"Calculateur Valorisation" if is_fr else "Calcolatore Valutazione"}</span>
@@ -669,7 +669,7 @@ def build_calculators() -> None:
         head_w = build_head(lang=lang, title=title_w, description=desc_w, canonical=canon_w, **hrefs("calc_wh"))
         header_w = build_header(lang, alternates=ROUTES_4["calc_wh"])
         footer_w = build_footer(lang)
-        body_w = f"""  <main class="max-w-4xl mx-auto px-4 sm:px-6 py-10 sm:py-14 flex-1">
+        body_w = f"""  <main class="w-full max-w-4xl mx-auto px-4 sm:px-6 py-10 sm:py-14 flex-1">
     <nav class="flex items-center gap-2 text-xs text-slate-400 mb-6 font-mono">
       <a href="/{lang}/" class="hover:text-slate-950 transition">{"Accueil" if is_fr else "Home"}</a><span>/</span>
       <span class="text-slate-900 font-bold">{"Calculateur Bâtiment" if is_fr else "Calcolatore Capannone"}</span>
@@ -785,7 +785,7 @@ def build_blogs() -> None:
             head = build_head(lang=lang, title=f"{title} | Padelgree", description=desc, canonical=canon, og_type="article", **hrefs(rkey))
             header = build_header(lang, alternates=ROUTES_4[rkey])
             footer = build_footer(lang)
-            body = f"""  <main class="max-w-3xl mx-auto px-4 sm:px-6 py-10 sm:py-14 flex-1">
+            body = f"""  <main class="w-full max-w-3xl mx-auto px-4 sm:px-6 py-10 sm:py-14 flex-1">
     <nav class="flex items-center gap-2 text-xs text-slate-400 mb-6 font-mono">
       <a href="/{lang}/" class="hover:text-slate-950 transition">{"Accueil" if is_fr else "Home"}</a><span>/</span>
       <a href="/{lang}/blog/" class="hover:text-slate-950 transition">Blog</a><span>/</span>
@@ -812,7 +812,7 @@ def build_blogs() -> None:
         head_h = build_head(lang=lang, title=hub_title, description=hub_desc, canonical=f"{SITE}/{hub_slug}", **hrefs("blog"))
         header_h = build_header(lang, alternates=ROUTES_4["blog"])
         footer_h = build_footer(lang)
-        body_h = f"""  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-14 flex-1">
+        body_h = f"""  <main class="w-full max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-14 flex-1">
     <h1 class="font-heading font-black text-3xl sm:text-4xl text-slate-950 mb-3">{"Guides Techniques Padel (FR)" if is_fr else "Guide Tecniche Padel (IT)"}</h1>
     <p class="text-base text-slate-600 mb-8">{escape(hub_desc)}</p>
     <div class="grid grid-cols-1 md:grid-cols-2 gap-5">{"".join(cards)}</div>

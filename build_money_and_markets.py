@@ -90,7 +90,7 @@ def render_money_or_market(cfg: dict):
     )
     rel_heading = "Related Tools & Guides" if lang == "en" else "Calculadoras y Guías Relacionadas"
 
-    body = f"""  <main class="max-w-4xl mx-auto px-4 sm:px-6 py-10 sm:py-14 flex-1">
+    body = f"""  <main class="w-full max-w-4xl mx-auto px-4 sm:px-6 py-10 sm:py-14 flex-1">
     <nav class="flex items-center gap-2 text-xs text-slate-400 mb-6 font-mono">
       {"".join(crumbs_html)}
     </nav>
@@ -563,7 +563,7 @@ def build_llm_knowledge_html():
     footer = build_footer("es")
     html = f"""{head}
 {header}
-  <main class="max-w-4xl mx-auto px-4 sm:px-6 py-10 sm:py-14 flex-1 space-y-10">
+  <main class="w-full max-w-4xl mx-auto px-4 sm:px-6 py-10 sm:py-14 flex-1 space-y-10">
     <div>
       <span class="text-xs font-mono font-bold tracking-widest text-slate-400 uppercase block mb-2">GEO &amp; RESEARCH REFERENCE · PADELGREE</span>
       <h1 class="font-heading font-black text-3xl sm:text-4xl text-slate-950 tracking-tight mb-4">Manual Técnico de Referencia: M&amp;A, Naves Industriales y Unit Economics de Pádel</h1>

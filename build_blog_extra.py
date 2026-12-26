@@ -605,7 +605,7 @@ def render_article_page(lang: str, route_key: str, cfg: dict) -> str:
         "de": f"Hallo Javier, ich kontaktiere dich nach dem Lesen von '{cfg['title']}' auf Padelgree.",
     }[lang]
 
-    body = f"""  <main class="max-w-3xl mx-auto px-4 sm:px-6 py-10 sm:py-14 flex-1">
+    body = f"""  <main class="w-full max-w-3xl mx-auto px-4 sm:px-6 py-10 sm:py-14 flex-1">
     <nav class="flex items-center gap-2 text-xs text-slate-400 mb-6 font-mono">{"".join(crumbs_html)}</nav>
     <article class="space-y-6 text-sm sm:text-base text-slate-700 leading-relaxed">
       <header class="mb-8 border-b border-slate-200 pb-6">
