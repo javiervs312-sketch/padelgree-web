@@ -459,6 +459,8 @@ def build_pure_sitemap():
 
     urls = []
     for p in sorted(ROOT.rglob("*.html")):
+        if 'http-equiv="refresh"' in p.read_text(encoding="utf-8", errors="ignore"):
+            continue  # páginas puente: no van en el sitemap
         rel = p.relative_to(ROOT).as_posix()
         if rel == "index.html":
             path_part = "/"

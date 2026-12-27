@@ -839,6 +839,28 @@ def by_flag(pais: str) -> str:
     return _FLAGS.get(pais, "")
 
 
+# Fichas fusionadas con otra: la dirección antigua lleva a la que se quedó.
+# CoolPadel también manda aquí las suyas (/franquicias-padel/<id>/), así que sin puente acaban en 404.
+FUSIONADAS = {
+    "padelshot-france": "padelshot",
+    "taktika-padel-california": "taktika-padel",
+    "park-padel-california": "park-padel",
+}
+
+
+def escribir_fusionadas():
+    for lang in LANGS:
+        for viejo, nuevo in FUSIONADAS.items():
+            url = f"{SITE}{HUB_PATH[lang]}{nuevo}/"
+            d = ROOT / HUB_PATH[lang].strip("/") / viejo
+            d.mkdir(parents=True, exist_ok=True)
+            (d / "index.html").write_text(
+                f'<!DOCTYPE html>\n<html lang="{lang}">\n<head>\n  <meta charset="UTF-8">\n  <title>Padelgree</title>\n'
+                f'  <link rel="canonical" href="{url}">\n  <meta http-equiv="refresh" content="0; url={url}">\n'
+                f'  <script>location.replace("{url}");</script>\n</head>\n<body>\n  <p><a href="{url}">{url}</a></p>\n</body>\n</html>\n',
+                encoding="utf-8")
+
+
 def main():
     total = 0
     for lang in LANGS:
@@ -853,6 +875,7 @@ def main():
             d.mkdir(parents=True, exist_ok=True)
             (d / "index.html").write_text(build_ficha(f, lang), encoding="utf-8")
             total += 1
+    escribir_fusionadas()
     print(f"Franquicias Padelgree: {total} páginas ({len(FRANQUICIAS)} fichas x {len(LANGS)} idiomas + {len(LANGS)} hubs)")
 
 
