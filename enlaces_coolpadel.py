@@ -45,6 +45,33 @@ CAMBIOS = {
 }
 
 
+# Precios reales de contratos públicos (España, 2025-2026, sin IVA), revisados uno a uno por CoolPadel.
+# ruta: [(texto delante del cual va el párrafo, párrafo)]
+_G = "blog/cuanto-cuesta-montar-pista-padel-presupuesto-rentabilidad/#precios-reales-contratos-publicos"
+_R = "blog/mantenimiento-pistas-padel-cesped-cristales-costes/#precios-reales-reparaciones"
+CONTRATOS = {
+    "blog/cuanto-cuesta-construir-una-pista-de-padel": [
+        ("2. Desglose Componente", f'¿Y qué se paga de verdad? CoolPadel ha revisado uno a uno <a href="{CP}/{_G}" {A}>106 contratos públicos de 2025 y 2026</a>: la mitad de las pistas nuevas al aire libre costó 48.700 € o menos, sin IVA. Cubrir una pista que ya existe tuvo una mediana de 54.500 €.'),
+        ("Calculadoras y Guías", f'Para comparar: en 58 contratos públicos, cambiar el césped de una pista tuvo una mediana de 5.300 € sin IVA, y reponer un cristal, 1.280 €. Están en los <a href="{CP}/{_R}" {A}>precios reales de reparación de pistas</a>.'),
+    ],
+    "blog/cuanto-cuesta-montar-un-club-de-padel-indoor": [
+        ("B. Obra Civil y Solera", f'Como referencia de obra completa, una pista nueva con su cubierta tuvo una mediana de 98.400 € sin IVA en <a href="{CP}/{_G}" {A}>19 contratos públicos en España</a>. En una nave alquilada te ahorras la cubierta.'),
+    ],
+    "en/blog/cost-to-build-indoor-padel-club-unit-economics": [
+        ("Operating Profitability", f'As a reality check, in <a href="{CP}/en/{_G}" {A}>19 public contracts in Spain (2025–2026)</a> a new court with its own roof cost a median of €98,400 before VAT. A leased shell saves you the roof.'),
+    ],
+    "fr/blog/cout-construction-club-padel-indoor-rentabilite": [
+        ("Multiples de valorisation, baux", f'Point de comparaison : dans <a href="{CP}/fr/{_G}" {A}>19 marchés publics en Espagne (2025–2026)</a>, un terrain neuf avec sa couverture a coûté 98 400 € HT en médiane. Un bâtiment loué vous évite la couverture.'),
+    ],
+    "it/blog/costo-costruzione-club-padel-indoor-unit-economics": [
+        ("Multipli di valutazione, contratti", f'Un confronto utile: in <a href="{CP}/it/{_G}" {A}>19 contratti pubblici in Spagna (2025–2026)</a> un campo nuovo con la sua copertura è costato 98.400 € di mediana, IVA esclusa. Con un capannone in affitto la copertura non la paghi.'),
+    ],
+    "de/blog/baukosten-indoor-padel-club-unit-economics": [
+        ("Bewertungsmultiples, Mietvertr", f'Zum Vergleich: In <a href="{CP}/de/{_G}" {A}>19 öffentlichen Aufträgen in Spanien (2025–2026)</a> kostete ein neuer Platz mit eigener Überdachung im Median 98.400 € netto. In einer gemieteten Halle entfällt die Überdachung.'),
+    ],
+}
+
+
 def _guardar(p, antes, ahora):
     if ahora == antes:
         return 0
@@ -89,6 +116,18 @@ def main():
             if viejo not in c and puesto not in c:
                 print(f"[AVISO] no está en {ruta}: {viejo}")
             nuevo = nuevo.replace(viejo, puesto)
+        n += _guardar(p, c, nuevo)
+
+    for ruta, pares in CONTRATOS.items():
+        p = ROOT / ruta / "index.html"
+        c = nuevo = p.read_text(encoding="utf-8")
+        for titulo, html in pares:
+            if html in nuevo:
+                continue
+            m = re.search(r"<h[23][^>]*>\s*" + re.escape(titulo), nuevo)
+            assert m, (ruta, titulo)
+            cl = ' class="text-sm text-slate-600 leading-relaxed mb-6"' if ruta[:3] in ("fr/", "it/", "de/") else ""
+            nuevo = nuevo[: m.start()] + f"<p{cl}>{html}</p>\n\n      " + nuevo[m.start():]
         n += _guardar(p, c, nuevo)
 
     p = ROOT / "llms.txt"
